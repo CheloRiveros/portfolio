@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Nav from '@/components/Nav.astro';
+import Hero from '@/components/Hero.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import Footer from '@/components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const featuredProjects = (await getCollection('projects'))
+  .filter(p => p.data.featured)
+  .sort((a, b) => b.data.order - a.data.order);
+
+const latestPosts = (await getCollection('blog'))
+  .filter(p => !p.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <Nav />
+  <main>
+    <Hero />
+
+    <!-- Featured Projects -->
+    <section class="px-6 py-20" id="projects">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="section-title mb-0">Featured Work</h2>
+          <a href="/projects" class="text-sm text-accent-light hover:underline">View all →</a>
+        </div>
+        <div class="flex flex-col">
+          {featuredProjects.map(project => (
+            <ProjectCard
+              title={project.data.title}
+              role={project.data.role}
+              company={project.data.company}
+              timeline={project.data.timeline}
+              stack={project.data.stack}
+              summary={project.data.summary}
+              impact={project.data.impact}
+              slug={project.slug}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Posts -->
+    {latestPosts.length > 0 && (
+      <section class="px-6 py-20 border-t border-slate-200 dark:border-slate-800/50" id="blog">
+        <div class="max-w-5xl mx-auto">
+          <div class="flex items-center justify-between mb-8">
+            <h2 class="section-title mb-0">Latest Writing</h2>
+            <a href="/blog" class="text-sm text-accent-light hover:underline">View all →</a>
+          </div>
+          <div class="flex flex-col gap-4">
+            {latestPosts.map(post => (
+              <a href={`/blog/${post.slug}`} class="group flex items-start justify-between py-4 border-b border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
+                <div>
+                  <h3 class="text-slate-900 dark:text-slate-200 font-medium group-hover:text-violet-600 dark:group-hover:text-accent-light transition-colors">{post.data.title}</h3>
+                  <p class="text-sm text-slate-500 mt-1">{post.data.description}</p>
+                </div>
+                <time class="text-xs text-slate-600 ml-8 mt-1 flex-shrink-0 font-mono">
+                  {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
+                </time>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- About -->
+    <section class="px-6 py-20 border-t border-slate-200 dark:border-slate-800/50" id="about">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="section-title">About</h2>
+        <div class="grid md:grid-cols-2 gap-12">
+          <div class="prose prose-invert prose-slate max-w-none">
+            <p class="text-slate-400 leading-relaxed">
+              I'm a Full-stack Engineer based in Santiago, Chile, with 6+ years building high-performance
+              web and mobile applications. Most of my career has been at
+              <strong class="text-slate-200">MACH</strong>, Chile's leading fintech, where I've
+              gone from building the QR payment service from zero to leading a team of 7 engineers
+              on a Server-Driven UI framework that won the company's EPIC Project Award.
+            </p>
+            <p class="text-slate-400 leading-relaxed mt-4">
+              I care about measurable outcomes: 15x DAU growth, 20x latency reduction, 1 month
+              cut from time-to-market. I also care about the people around me — I mentor engineers,
+              run technical interviews, and build internal tools that make the whole team faster.
+            </p>
+            <p class="text-slate-400 leading-relaxed mt-4">
+              I hold a B.Sc. in Computer Science from Pontifical Catholic University of Chile and
+              an Oracle Java SE Developer certification (2025). Open to relocation.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-4">Technologies</h3>
+            <div class="flex flex-wrap gap-2">
+              {[
+                'TypeScript', 'JavaScript', 'Python', 'Java', 'Ruby', 'Go', 'Elixir',
+                'Node.js', 'React', 'React Native', 'Spring Boot', 'Ruby on Rails',
+                'AWS (ECS, Lambda, S3, SQS, SNS)', 'Docker', 'Redis', 'Kafka',
+                'PostgreSQL', 'MongoDB', 'DynamoDB',
+                'Microservices', 'System Design', 'Team Leadership'
+              ].map(tech => (
+                <span class="tag">{tech}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
