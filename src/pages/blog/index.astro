@@ -7,28 +7,35 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog'))
   .filter(p => !p.data.draft)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+function readingTime(body: string): number {
+  return Math.max(1, Math.ceil(body.split(/\s+/).length / 200));
+}
 ---
 
 <BaseLayout title="Blog — Marcelo Riveros" description="Writing on backend engineering, distributed systems, and fintech.">
   <Nav />
   <main class="pt-24 px-6 pb-20">
     <div class="max-w-3xl mx-auto">
-      <h1 class="text-4xl font-bold text-slate-100 mb-3">Blog</h1>
-      <p class="text-slate-400 mb-12">Thoughts on backend engineering, payment systems, and things I've learned.</p>
+      <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-3">Blog</h1>
+      <p class="text-slate-500 dark:text-slate-400 mb-12">Thoughts on backend engineering, payment systems, and things I've learned.</p>
 
       {posts.length === 0 ? (
         <p class="text-slate-500 italic">Posts coming soon.</p>
       ) : (
-        <div class="flex flex-col divide-y divide-slate-800">
+        <div class="flex flex-col divide-y divide-slate-200 dark:divide-slate-800">
           {posts.map(post => (
-            <a href={`/blog/${post.slug}`} class="group py-6 flex items-start justify-between hover:opacity-80 transition-opacity">
+            <a href={`/blog/${post.slug}`} class="group py-6 flex items-start justify-between transition-colors">
               <div>
-                <h2 class="text-slate-100 font-semibold group-hover:text-accent-light transition-colors">{post.data.title}</h2>
-                <p class="text-slate-400 text-sm mt-1 max-w-lg">{post.data.description}</p>
+                <h2 class="text-slate-900 dark:text-slate-100 font-semibold group-hover:text-violet-600 dark:group-hover:text-accent-light transition-colors">{post.data.title}</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 max-w-lg">{post.data.description}</p>
               </div>
-              <time class="text-xs text-slate-600 font-mono ml-8 mt-1 flex-shrink-0">
-                {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-              </time>
+              <div class="flex flex-col items-end gap-1 ml-8 flex-shrink-0 mt-0.5">
+                <time class="text-xs text-slate-500 dark:text-slate-600 font-mono">
+                  {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+                </time>
+                <span class="text-xs text-slate-400 dark:text-slate-600 font-mono">{readingTime(post.body)} min read</span>
+              </div>
             </a>
           ))}
         </div>

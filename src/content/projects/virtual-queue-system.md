@@ -6,8 +6,8 @@ timeline: "2020"
 stack: ["React", "Node.js", "PostgreSQL", "WebSockets"]
 summary: "Led a team of 4 to design and ship a virtual queue system for one of Chile's largest retail chains, handling 5,000 daily users at peak."
 impact: "5,000 daily users in production at a major Chilean retail chain."
-featured: true
-order: 1
+featured: false
+order: 8
 ---
 
 ## The Problem

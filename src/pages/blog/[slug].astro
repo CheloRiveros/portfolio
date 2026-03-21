@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await post.render();
 const { title, date, description } = post.data;
+const readingTime = Math.max(1, Math.ceil(post.body.split(/\s+/).length / 200));
 ---
 
 <BaseLayout title={`${title} — Marcelo Riveros`} description={description}>
@@ -29,9 +30,11 @@ const { title, date, description } = post.data;
       </a>
 
       <header class="mb-12 pb-10 border-b border-slate-200 dark:border-slate-800">
-        <time class="text-xs font-mono text-slate-400 dark:text-slate-500 uppercase tracking-widest">
-          {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-        </time>
+        <div class="flex items-center gap-3 text-xs font-mono text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+          <time>{date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+          <span>·</span>
+          <span>{readingTime} min read</span>
+        </div>
         <h1 class="text-4xl font-bold text-slate-900 dark:text-white mt-3 mb-3 leading-tight">{title}</h1>
         <p class="text-lg text-slate-500 dark:text-slate-400">{description}</p>
       </header>

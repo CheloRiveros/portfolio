@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await project.render();
-const { title, role, company, timeline, stack, summary, impact } = project.data;
+const { title, role, company, timeline, stack, summary, impact, relatedPost } = project.data;
 ---
 
 <BaseLayout title={`${title} — Marcelo Riveros`} description={summary}>
@@ -47,6 +47,18 @@ const { title, role, company, timeline, stack, summary, impact } = project.data;
           ))}
         </div>
       </header>
+
+      {relatedPost && (
+        <div class="mb-10 flex items-center gap-3 px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+          <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            I wrote about the decisions behind this project —
+            <a href={`/blog/${relatedPost}`} class="text-violet-600 dark:text-accent-light hover:underline font-medium">read the deep dive →</a>
+          </p>
+        </div>
+      )}
 
       <!-- Body -->
       <article class="

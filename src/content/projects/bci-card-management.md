@@ -6,8 +6,8 @@ timeline: "2025 – 2026"
 stack: ["Java", "Spring Boot", "PostgreSQL", "Kubernetes", "Azure", "Jenkins", "Groovy"]
 summary: "Built the backend services powering BCI's card renewal platform — detecting expiring debit and credit cards, scheduling renewals, managing delivery preferences, and feeding a logistics pipeline for card production."
 impact: "Expected to process 90,000 cards monthly once in production."
-featured: true
-order: 8
+featured: false
+order: 5
 ---
 
 ## The Problem

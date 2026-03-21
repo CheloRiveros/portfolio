@@ -12,6 +12,7 @@ const projects = defineCollection({
     impact: z.string().optional(),
     featured: z.boolean().default(false),
     order: z.number().default(99),
+    relatedPost: z.string().optional(),
   }),
 });
 

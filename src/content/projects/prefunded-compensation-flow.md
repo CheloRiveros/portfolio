@@ -6,8 +6,9 @@ timeline: "2025"
 stack: ["TypeScript", "Node.js", "AWS EventBridge", "AWS SNS", "MongoDB", "Ratatoskr"]
 summary: "Designed and built a fully automated daily compensation system for MACHBANK's Bip QR recharge product — a multi-step financial flow that calculates, moves, and settles funds to an external provider every business day using event-driven handlers, a state machine, and time-scheduled AWS cronjobs."
 impact: "Zero-touch daily settlement of all Bip QR recharge payments to the provider, with full audit trail, dual-amount reconciliation, and Slack observability at every step."
-featured: true
-order: 6
+featured: false
+order: 2
+relatedPost: "prefunded-compensation-flow"
 ---
 
 ## The Problem

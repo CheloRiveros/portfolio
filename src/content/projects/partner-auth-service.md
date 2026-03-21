@@ -8,6 +8,7 @@ summary: "Redesigned MACHBANK's SDK authentication layer from a stateful, MongoD
 impact: "20x latency reduction: 2000ms → <100ms on critical SDK authentication endpoints."
 featured: true
 order: 4
+relatedPost: "auth-redesign"
 ---
 
 ## The Problem

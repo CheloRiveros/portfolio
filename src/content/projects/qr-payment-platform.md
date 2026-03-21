@@ -7,7 +7,8 @@ stack: ["TypeScript", "Node.js", "Express", "MongoDB", "Redis", "XState", "AWS",
 summary: "Designed and built MACHBANK's QR payment platform from scratch — a three-service architecture spanning consumer and business payment flows, multiple acquirers, and a formally-modeled transaction state machine — scaling to one of Chile's most-used mobile payment methods."
 impact: "15x DAU growth: 20K → 300K daily active users. Average transaction time: 10 seconds."
 featured: true
-order: 2
+order: 4
+relatedPost: "state-machine-payments"
 ---
 
 ## The Problem

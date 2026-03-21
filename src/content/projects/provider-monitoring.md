@@ -6,8 +6,9 @@ timeline: "2023 – 2024"
 stack: ["TypeScript", "Node.js", "Axios", "New Relic", "NRQL"]
 summary: "Built a lightweight observability layer over every external provider integration at MACHBANK — wrapping HTTP calls with structured New Relic custom events to enable real-time dashboards, status code breakdowns, and latency tracking per provider and endpoint."
 impact: "Full visibility into Transbank and Spreedly health with zero changes to business logic — from blind spots to per-endpoint dashboards and alerting in a single wrapper function."
-featured: true
-order: 3
+featured: false
+order: 2
+relatedPost: "provider-monitoring"
 ---
 
 ## The Problem
