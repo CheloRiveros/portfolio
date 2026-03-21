@@ -7,7 +7,7 @@ stack: ["TypeScript", "Node.js", "Fastify", "React Native", "iOS", "Android", "A
 summary: "Designed and built a two-layer Server-Driven UI framework — a component library for composing type-safe UI responses and a BFF SDK for serving them with header-based protocol versioning — eliminating mobile release cycles for UI changes."
 impact: "Reduced SDK feature time-to-market by 1+ month. Won MACHBANK's EPIC Project Award."
 featured: true
-order: 1
+order: 40
 relatedPost: "sdui-architecture"
 ---
 

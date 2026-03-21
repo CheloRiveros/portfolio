@@ -7,7 +7,7 @@ stack: ["TypeScript", "Node.js", "Express", "JWT", "AWS Lambda", "AWS API Gatewa
 summary: "Redesigned MACHBANK's SDK authentication layer from a stateful, MongoDB-backed OAuth flow to a stateless JWT architecture — eliminating database lookups and a microservice network hop on every request, cutting endpoint latency from 2 seconds to under 100ms."
 impact: "20x latency reduction: 2000ms → <100ms on critical SDK authentication endpoints."
 featured: true
-order: 4
+order: 20
 relatedPost: "auth-redesign"
 ---
 

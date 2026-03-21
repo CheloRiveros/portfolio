@@ -7,7 +7,7 @@ stack: ["TypeScript", "Node.js", "AWS SDK", "GitHub API", "Yargs"]
 summary: "Built a CLI tool to automate repetitive engineering workflows — release management, AWS inspection, environment setup. Published internally and adopted by the wider backend team, who expanded it with their own commands."
 impact: "Adopted company-wide. Grew to v1.9.0 with 7 command groups contributed by multiple engineers."
 featured: true
-order: 3
+order: 10
 ---
 
 ## The Problem
