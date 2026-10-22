@@ -2,10 +2,10 @@
 title: "External Provider Monitoring"
 role: "Senior Software Engineer"
 company: "MACHBANK"
-timeline: "2023 – 2024"
-stack: ["TypeScript", "Node.js", "Axios", "New Relic", "NRQL"]
-summary: "Built a lightweight observability layer over every external provider integration at MACHBANK — wrapping HTTP calls with structured New Relic custom events to enable real-time dashboards, status code breakdowns, and latency tracking per provider and endpoint."
-impact: "Full visibility into Transbank and Spreedly health with zero changes to business logic — from blind spots to per-endpoint dashboards and alerting in a single wrapper function."
+timeline: "2023 – 2026"
+stack: ["TypeScript", "Node.js", "Axios", "New Relic", "NRQL", "OpenTelemetry"]
+summary: "Built a lightweight observability layer over every external provider integration at MACHBANK — first as structured New Relic events, then in 2026 as a shared OpenTelemetry metric shape adopted across payment services, with per-provider dashboards, status code breakdowns, and latency histograms."
+impact: "Full visibility into Transbank and Spreedly health with zero changes to business logic. In 2026: one shared OpenTelemetry metric shape across payment services, plus the root cause of a fleet-wide version drift that was silently breaking runtime metrics in a dozen services."
 featured: false
 order: 2
 relatedPost: "provider-monitoring"
@@ -134,3 +134,16 @@ The same dashboard infrastructure that shows HTTP status codes also shows webhoo
 ## Alerting
 
 Once the data is in New Relic, threshold-based alerts can be configured directly on any NRQL query: alert if 5xx rate exceeds X%, if average latency crosses Y seconds, if webhook authorization rate drops below Z%. The alert configuration lives in New Relic and is set manually per metric, but the underlying data that powers it requires no additional instrumentation — it's already there from the wrapper.
+
+## 2026: Moving to OpenTelemetry
+
+When the company started moving off New Relic and onto OpenTelemetry, the wrapper pattern had already been copied into several payment services, each with slight variations. Instead of porting each copy separately, I validated the new metric shape in one service, running it in parallel with New Relic in staging. Then I extracted it into the shared helpers package as a single function:
+
+- `provider_http_requests_total`: a counter labeled by `provider`, `endpoint`, `method`, `statusCode` and `outcome`
+- `provider_http_request_duration_seconds`: a histogram labeled by `provider` and `endpoint`, with buckets at 0.1, 0.3, 0.5, 1, 2 and 5 seconds that services can override
+
+The helper depends only on a small interface, not on the OpenTelemetry package itself. Services that haven't adopted OpenTelemetry yet pay nothing for it. Later the same recording was built into the shared HTTP client, so new call sites get metrics by default. It's now running in the card enrollment, QR payment, and acquirer integration services, in staging and production. The Transbank webhook delay from the original design also became its own histogram, and a fix keeps non-HTTP events out of the HTTP request counter.
+
+**One cause behind three broken metrics**
+
+Rolling this out made a fleet-wide problem visible. In 12 of 203 services, the Node.js event-loop utilization metric was stuck at exactly `1.000`. Sixteen services emitted every HTTP span twice, which doubled their reported throughput while latency looked normal. Connection counts went negative. All three came from the same cause: version ranges in the shared telemetry package had let each service resolve its own copy of the instrumentation packages. I traced the root cause and opened the fix, which pins exact versions so every service in the fleet reports comparable telemetry. The full story is in [One Cause Behind Three Broken Metrics](/blog/otel-version-drift).

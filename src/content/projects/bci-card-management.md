@@ -3,33 +3,49 @@ title: "Card Renewal & Management Platform"
 role: "Senior Software Engineer"
 company: "BCI"
 timeline: "2025 – 2026"
-stack: ["Java", "Spring Boot", "PostgreSQL", "Kubernetes", "Azure", "Jenkins", "Groovy"]
-summary: "Built the backend services powering BCI's card renewal platform — detecting expiring debit and credit cards, scheduling renewals, managing delivery preferences, and feeding a logistics pipeline for card production."
-impact: "Expected to process 90,000 cards monthly once in production."
+stack: ["Java", "Spring Boot", "PostgreSQL", "Kubernetes", "Azure", "Jenkins", "GitHub Actions"]
+summary: "Built the backend services powering BCI's card renewal platform — detecting expiring debit and credit cards, scheduling renewals, notifying customers, managing delivery preferences, and feeding the logistics pipeline for card production. Also shipped credit card and SME card features across BCI's mobile and card APIs."
+impact: "Live in production since Q1 2026, sized for ~90,000 card renewals per month."
 featured: false
 order: 5
 ---
 
 ## The Problem
 
-BCI needed to modernize its card renewal process for both debit and credit cards. Previously, the bank had no proactive system to detect cards approaching expiry, notify customers, or let them choose how to receive their new card. On top of that, the credit card domain had an unconstrained credit limit increase flow — users could request limit increases indefinitely, bypassing the bank's own policies.
+BCI needed to modernize card renewal. The bank had no proactive way to detect cards approaching expiry, notify the customer, or let them choose how to receive the new card, and the physical production of the card depended on manual hand-offs. In the credit card domain, the mobile limit-increase flow wasn't constrained by the bank's own policies.
 
 ## My Contribution
 
-**Card Renewal Platform**
+**Card renewal platform**
 
-- **Built `ms-renovaciontarjetasdebito-neg`**, the microservice responsible for querying customers' expiring debit cards and scheduling their renewal. Users can choose their renewal method: pick up at a branch or home delivery.
-- **Built `ms-renovaciontarjetascredito-neg`**, the equivalent service for credit card renewals, including the data model for embossed card states (`tarjetas_embozadas`).
-- **Integrated with `job-logistica-tdd`**, a Jenkins-triggered cronjob that collects all scheduled renewals and inserts them into BCI's logistics file system, initiating the physical card production and dispatch pipeline.
+- **Renewal service.** I was a major contributor to the service that finds a customer's expiring debit cards and schedules their renewal, either for branch pickup or home delivery. This year I added:
+  - email notifications using the bank's templated messaging
+  - business-event journaling
+  - integration with the document repository
+  - ordering of pending renewals
+  - fixes to how cards are listed
+- **Credit card renewal.** I built the equivalent service for credit card renewals, including the data model for embossed card states.
+- **Logistics job, which I owned.** I'm the technical owner and sole developer of the scheduled job that collects every confirmed renewal and generates the logistics files that start physical card production and dispatch.
+- **Embossing validation.** When a renewal is scheduled, the service now records the card's embossing state behind a feature flag. Cards already in production can't be requested twice.
+- **Change-impact reporting in CI**, so every PR shows what the change touches before it ships.
 
-**Credit Card Mobile Experience**
+**Credit card mobile experience**
 
-- **Resolved a critical technical debt** in `ms-tarjetacredito-personasmobile-exp-andes`: the credit limit increase endpoint had no guard on how many times a user could request an increase. I enforced the bank's policy by introducing a `puedeModificarCupo` flag in the API response, giving the mobile client the signal to restrict or allow the action based on bank-defined rules.
+- **Enforced credit-limit policy.** The limit-increase endpoint had no guard on how often a customer could request an increase. I added a bank-defined eligibility signal to the API response, and later moved the flow to bank-calculated limit ranges, with separate handling for requests coming from the CRM. I also patched vulnerable Tomcat and Netty dependencies in the same service.
+
+**BCI+ for small businesses**
+
+- Enabled SME ("Pyme") customers on the BCI+ card orchestration service:
+  - split role-based authorization for operations enabled for SMEs
+  - served SME-specific terms and conditions, identified by a claim in the customer's token
+  - added the new card brand to the web card catalog
+
+  When the release pipeline's performance stage started failing, I traced it to an unhealthy login dependency in the test environment, not to the release itself. I fixed the stage and validated all 11 flows locally: 182 requests, 0% errors.
 
 ## Impact
 
-The card renewal platform is in pre-production, with an expected throughput of **90,000 cards processed monthly** once live — covering a significant portion of BCI's active card portfolio. The credit limit enforcement fix directly closes a compliance gap that had been open in production.
+Debit card renewal went live in production in Q1 2026, sized for **~90,000 cards a month**, which covers a large share of BCI's active card base. Customers are notified before their card expires and choose how to get the new one. The physical production pipeline now starts from a scheduled job instead of manual hand-offs. The credit-limit fix closed a policy gap that had been open in production.
 
 ## Technical Challenges
 
-The logistics integration required reliable, exactly-once delivery of card records into a file-based system — a notably unforgiving integration point. We designed the cronjob to be idempotent: re-runs after failures don't create duplicate card entries in the logistics file. Coordinating the state machine between "card detected", "renewal scheduled", "user confirmed delivery preference", and "inserted into logistics" across two microservices required careful event sequencing and rollback handling.
+The logistics integration needed exactly-once delivery of card records into a file-based system, which is an unforgiving integration point. The job is idempotent, so re-running it after a failure never creates duplicate entries in the logistics file. Embossing validation adds a second guard at the source. Keeping the states consistent across services ("card detected", "renewal scheduled", "delivery preference confirmed", "sent to logistics") took careful event sequencing and rollback handling.

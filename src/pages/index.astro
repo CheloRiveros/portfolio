@@ -77,11 +77,16 @@ const latestPosts = (await getCollection('blog'))
         <div class="grid md:grid-cols-2 gap-12">
           <div class="prose prose-invert prose-slate max-w-none">
             <p class="text-slate-400 leading-relaxed">
-              I'm a Full-stack Engineer based in Santiago, Chile, with 6+ years building high-performance
+              I'm a Full-stack Engineer based in Santiago, Chile, with 8+ years building high-performance
               web and mobile applications. Most of my career has been at
               <strong class="text-slate-200">MACH</strong>, Chile's leading fintech, where I've
               gone from building the QR payment service from zero to leading a team of 7 engineers
               on a Server-Driven UI framework that won the company's EPIC Project Award.
+            </p>
+            <p class="text-slate-400 leading-relaxed mt-4">
+              In 2026 I helped turn that framework into a cross-platform platform shared by web, iOS
+              and Android, moved our payment services' provider monitoring to OpenTelemetry, and shipped
+              <strong class="text-slate-200">BCI</strong>'s card renewal platform to production.
             </p>
             <p class="text-slate-400 leading-relaxed mt-4">
               I care about measurable outcomes: 15x DAU growth, 20x latency reduction, 1 month
@@ -98,10 +103,10 @@ const latestPosts = (await getCollection('blog'))
             <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-4">Technologies</h3>
             <div class="flex flex-wrap gap-2">
               {[
-                'TypeScript', 'JavaScript', 'Python', 'Java', 'Ruby', 'Go', 'Elixir',
-                'Node.js', 'React', 'React Native', 'Spring Boot', 'Ruby on Rails',
-                'AWS (ECS, Lambda, S3, SQS, SNS)', 'Docker', 'Redis', 'Kafka',
-                'PostgreSQL', 'MongoDB', 'DynamoDB',
+                'TypeScript', 'JavaScript', 'Java', 'Kotlin', 'Swift', 'Python', 'Ruby', 'Go', 'Elixir',
+                'Node.js', 'Fastify', 'Zod', 'React', 'React Native', 'Spring Boot', 'Ruby on Rails',
+                'AWS (ECS, Lambda, S3, SQS, SNS)', 'Azure', 'Kubernetes', 'Terraform', 'Docker', 'Redis', 'Kafka',
+                'OpenTelemetry', 'PostgreSQL', 'MongoDB', 'DynamoDB',
                 'Microservices', 'System Design', 'Team Leadership'
               ].map(tech => (
                 <span class="tag">{tech}</span>

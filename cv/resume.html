@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- Source for public/resume.pdf. Regenerate with:
+     & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --no-pdf-header-footer --print-to-pdf="public\resume.pdf" "cv\resume.html" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marcelo Riveros Moya — CV</title>
+<style>
+  @page { size: Letter; margin: 0.55in 0.6in; }
+  * { box-sizing: border-box; }
+  body { font-family: Calibri, Carlito, "Segoe UI", sans-serif; font-size: 10.5pt; line-height: 1.28; color: #000; margin: 0; }
+  a { color: inherit; }
+  header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; margin-bottom: 14pt; }
+  header .left a { display: block; text-decoration: underline; font-size: 11pt; }
+  header .center { text-align: center; }
+  header .center h1 { font-size: 19pt; margin: 0; font-weight: 700; }
+  header .center p { font-size: 13pt; margin: 0; }
+  header .right { text-align: right; font-size: 11pt; }
+  .summary { margin: 0 0 12pt; }
+  h2 { color: #9a1ec8; font-size: 13pt; margin: 12pt 0 3pt; padding-bottom: 1pt; border-bottom: 1.5px solid #2e5cb8; }
+  .job { margin-top: 7pt; break-inside: avoid-page; }
+  .row { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .row .mid { text-align: center; }
+  .row .end { text-align: right; }
+  .row.title { font-weight: 700; }
+  ul { margin: 1pt 0 0; padding-left: 26pt; }
+  li { margin: 0.5pt 0; }
+  li::marker { content: "●  "; font-size: 8.5pt; }
+  .edu li { display: flex; justify-content: space-between; gap: 12pt; }
+  .edu li::before { content: "●"; font-size: 8.5pt; position: absolute; margin-left: -14pt; margin-top: 1pt; }
+  .edu { list-style: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="left">
+    <a href="https://linkedin.com/in/marceloriveros">/in/marceloriveros</a>
+    <a href="https://github.com/CheloRiveros">github.com/CheloRiveros</a>
+  </div>
+  <div class="center">
+    <h1>Marcelo Riveros Moya</h1>
+    <p>Senior Software Engineer</p>
+  </div>
+  <div class="right">
+    +(56) 9 4247 5204<br>
+    marceloriverosmoya@gmail.com
+  </div>
+</header>
+
+<p class="summary">Full-stack Software Engineer with 8+ years of experience designing and deploying high-performance web and mobile applications at MACH and BCI. Proven leader in building scalable, cloud-native systems and driving measurable business outcomes (e.g., 15x DAU growth, 20x latency reduction). Experienced in leading cross-functional teams, building cross-platform developer platforms, observability, and mentoring engineers. Open to relocation.</p>
+
+<h2>Work Experience</h2>
+
+<div class="job">
+  <div class="row title"><span>Senior Software Engineer</span><span class="mid">MACH · BCI</span><span class="end">May 2023 - Present</span></div>
+  <div class="row"><span>Payments &amp; SDK teams</span><span class="mid">Santiago, Chile</span><span></span></div>
+  <ul>
+    <li>Led a team of 7 engineers to build a Server-Driven UI framework, decreasing SDK development time-to-market by over 1 month and enabling rapid A/B experiments.</li>
+    <li>Core contributor to evolving the SDUI framework into a platform shared by web, iOS and Android: one TypeScript contract generating JSON Schema, Kotlin and Swift, with a kit per platform (19 releases in 3 months). Cut generated contract size by 93% and per-component changes from 6K to ~200 lines.</li>
+    <li>Led the backend migration to the new SDUI kit, proving equivalence with parity tests and resolving a cross-platform contract incident through a major 2.0 release.</li>
+    <li>Built the SDK's server-driven merchant payment flow for partner banking apps, integrating fraud prevention, regulatory authentication, and A/B testing.</li>
+    <li>Shipped BCI's debit card renewal platform to production (Java, Spring Boot, Kubernetes, Azure), sized for ~90K cards/month; owned the logistics job that feeds card production and enforced credit-limit policy in the mobile credit card API.</li>
+    <li>Designed a real-time monitoring tool to detect and alert on 3rd-party service degradation; migrated it to OpenTelemetry through a shared metrics library and diagnosed a version drift that broke runtime metrics in 12 of 203 services.</li>
+    <li>Built a CLI tool to automate internal processes using AI, reducing manual review time from minutes to seconds.</li>
+    <li>Optimized SDK authentication and database performance, reducing endpoint latency from 2s to &lt;100ms.</li>
+    <li>Extended QR Payment services with new acquirers, payment methods, and features; contributed to DAU growth from 20K to 300K.</li>
+    <li>Automated store conciliation and compensation for the SDK public transport feature with an event-driven architecture; delivered a parking integration for a major retail chain.</li>
+    <li>Mentored junior engineers, conducted technical interviews, and contributed to cross-team development efforts.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="row title"><span>Software Engineer II</span><span class="mid">MACH</span><span class="end">Dec 2021 – May 2023</span></div>
+  <div class="row"><span>SDK Team</span><span class="mid">Santiago, Chile</span><span></span></div>
+  <ul>
+    <li>Designed and implemented backend SDK infrastructure using AWS and microservices architecture. Used in 5+ major banking apps.</li>
+    <li>Developed a company-wide TTL message queuing tool.</li>
+    <li>Developed QR Payment service that allows users to pay using their phones in 10 seconds on average, MAU of 20K.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="row title"><span>Senior Software Engineer</span><span class="mid">ResIT</span><span class="end">Nov 2020 – Dec 2021</span></div>
+  <div class="row"><span></span><span class="mid">Santiago, Chile</span><span></span></div>
+  <ul>
+    <li>Led a development team of 4 engineers. Worked with clients and designers to ensure app functionality, quickly delivering apps to validate and iterate with users.</li>
+    <li>Created a virtual queue for a large retail company, used daily by 5K clients.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="row title"><span>Software Developer</span><span class="mid">ResIT</span><span class="end">Jan 2018 – Nov 2020</span></div>
+  <div class="row"><span></span><span class="mid">Santiago, Chile</span><span></span></div>
+  <ul>
+    <li>Developed several apps for multiple fields, such as banking, HR, ERPs.</li>
+  </ul>
+</div>
+
+<h2>Technologies and Languages</h2>
+<ul>
+  <li><b>Languages</b>: JavaScript/TypeScript, Java, Kotlin, Swift, Python, Ruby, Elixir, Go</li>
+  <li><b>Frameworks &amp; Libraries</b>: Node.js, Fastify, Zod, React, React Native, Angular, Spring Boot, Ruby on Rails, GraphQL.</li>
+  <li><b>Databases</b>: PostgreSQL, MongoDB, DynamoDB, MySQL.</li>
+  <li><b>Tools &amp; DevOps</b>: AWS (ECS, Lambda, S3, SNS, SQS, ElastiCache), Azure, Kubernetes, Terraform, Docker, Redis, Kafka, OpenTelemetry, GitHub Actions, Jenkins.</li>
+  <li><b>Key Skills</b>: System Design, API Development, Developer Platforms, Observability, Cloud Infrastructure, Team Leadership.</li>
+</ul>
+
+<h2>Education and Certifications</h2>
+<ul class="edu">
+  <li><span><b>B.Sc. Computer Science,</b> Pontifical Catholic University of Chile.</span><b>2017 – 2021</b></li>
+  <li><span><b>B.Sc. Mathematics and Natural Sciences,</b> Pontifical Catholic University of Chile.</span><b>2013 – 2017</b></li>
+  <li><span><b>Oracle Java SE Developer 1z0-819</b></span><b>2025</b></li>
+</ul>
+
+<h2>Awards and Recognitions</h2>
+<ul>
+  <li>Awarded 'Achieving Ambitious Goals' for outstanding performance, agility, and solution delivery at MACH &amp; BCI.</li>
+  <li>Awarded 'EPIC Project Award' for SDUI project.</li>
+</ul>
+</body>
+</html>

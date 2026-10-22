@@ -167,6 +167,8 @@ defineRoutes({
 
 This lets us ship breaking changes to the protocol and serve both old and new clients simultaneously, with no routing complexity. Old app versions continue using `1.0` handlers. New versions get `2.0`. Both are in production at the same time. When old client adoption drops below threshold, we drop the `1.0` handler.
 
+> **Update, October 2026:** In practice every route only ever declared a single `'1.0'` handler, and the min/max headers duplicated the version negotiation that the cross-platform SDUI platform introduced this year. BFF SDK 3.0 removed them. The contract version now carries negotiation, and routes whose schemas really differ by app version use versioned routes built on Fastify's native router constraints. The [project page](/projects/server-driven-ui-framework) has the full story.
+
 ## The TypeScript Trick: `HandlerFn` with `never`
 
 Handler functions in the SDK are typed:
