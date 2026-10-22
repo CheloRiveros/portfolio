@@ -47,7 +47,7 @@
   </div>
 </header>
 
-<p class="summary">Full-stack Software Engineer with 8+ years of experience designing and deploying high-performance web and mobile applications at MACH and BCI. Proven leader in building scalable, cloud-native systems and driving measurable business outcomes (e.g., 15x DAU growth, 20x latency reduction). Experienced in leading cross-functional teams, building cross-platform developer platforms, observability, and mentoring engineers. Open to relocation.</p>
+<p class="summary">Full-stack Software Engineer with 8+ years building payment systems and developer platforms at MACH, Chile's leading fintech, and BCI. Built a QR payment service that grew 15x to 300K DAU, cut authentication latency 20x, and led the award-winning Server-Driven UI framework that took 4–6 week mobile releases out of the path for UI changes in 5+ partner banking apps. Leads teams, mentors engineers, and owns systems end-to-end, from architecture to production observability. Open to relocation.</p>
 
 <h2>Work Experience</h2>
 
@@ -55,17 +55,16 @@
   <div class="row title"><span>Senior Software Engineer</span><span class="mid">MACH · BCI</span><span class="end">May 2023 - Present</span></div>
   <div class="row"><span>Payments &amp; SDK teams</span><span class="mid">Santiago, Chile</span><span></span></div>
   <ul>
-    <li>Led a team of 7 engineers to build a Server-Driven UI framework, decreasing SDK development time-to-market by over 1 month and enabling rapid A/B experiments.</li>
-    <li>Core contributor to evolving the SDUI framework into a platform shared by web, iOS and Android: one TypeScript contract generating JSON Schema, Kotlin and Swift, with a kit per platform (19 releases in 3 months). Cut generated contract size by 93% and per-component changes from 6K to ~200 lines.</li>
-    <li>Led the backend migration to the new SDUI kit, proving equivalence with parity tests and resolving a cross-platform contract incident through a major 2.0 release.</li>
-    <li>Built the SDK's server-driven merchant payment flow for partner banking apps, integrating fraud prevention and regulatory authentication.</li>
-    <li>Shipped BCI's debit card renewal platform to production (Java, Spring Boot, Kubernetes, Azure), sized for ~90K cards/month; owned the logistics job that feeds card production and enforced credit-limit policy in the mobile credit card API.</li>
-    <li>Designed a real-time monitoring tool to detect and alert on 3rd-party service degradation; migrated it to OpenTelemetry through a shared metrics library and diagnosed a version drift that broke runtime metrics in 12 of 203 services.</li>
-    <li>Built a CLI tool to automate internal processes using AI, reducing manual review time from minutes to seconds.</li>
-    <li>Optimized SDK authentication and database performance, reducing endpoint latency from 2s to &lt;100ms.</li>
-    <li>Extended QR Payment services with new acquirers, payment methods, and features; contributed to DAU growth from 20K to 300K.</li>
-    <li>Automated store conciliation and compensation for the SDK public transport feature with an event-driven architecture; delivered a parking integration for a major retail chain.</li>
-    <li>Mentored junior engineers, conducted technical interviews, and contributed to cross-team development efforts.</li>
+    <li>Cut feature time-to-market by over a month by leading a team of 7 to build a Server-Driven UI framework: UI changes in partner banking apps ship with a backend deploy instead of a 4–6 week mobile release. Won the company's EPIC Project Award.</li>
+    <li>Scaled it in 2026 into a platform shared by web, iOS and Android (19 releases in 3 months): one TypeScript contract that generates JSON Schema, Kotlin and Swift. Shrank generated code 93% (315K → 21K lines) and made adding a component a ~30x smaller change.</li>
+    <li>Migrated production payment BFFs onto the new platform, proving output equivalence with parity tests across every payment screen. Turned a same-day rollback caused by older Android clients into a contract-level fix, shipped as v2.0.</li>
+    <li>Grew QR payments 15x (20K → 300K DAU) by adding acquirers, payment methods and features to the service I built from zero.</li>
+    <li>Cut SDK authentication latency 20x (2s → &lt;100ms) by replacing a database-backed OAuth flow with stateless JWTs and removing a network hop from every request.</li>
+    <li>Built real-time monitoring for third-party payment providers, so outages trigger alerts instead of arriving as support tickets. Moved it to OpenTelemetry in 2026 and found a version drift corrupting runtime metrics in 12 of 203 services.</li>
+    <li>Shipped BCI's debit card renewal platform to production (Java, Spring Boot, Kubernetes, Azure), sized for ~90K cards a month. Own the logistics job that triggers physical card production; closed a credit-limit policy gap in the mobile credit card API.</li>
+    <li>Built the SDK's server-driven merchant payment flow for partner banking apps, with fraud prevention and regulatory authentication built in.</li>
+    <li>Automated daily settlement with a public-transport payment provider using an event-driven state machine with exactly-once steps. Delivered parking payments for a major retail chain.</li>
+    <li>Built an AI-powered CLI the backend team adopted and extended, cutting manual reviews from minutes to seconds. Mentor engineers and run technical interviews.</li>
   </ul>
 </div>
 
@@ -73,9 +72,9 @@
   <div class="row title"><span>Software Engineer II</span><span class="mid">MACH</span><span class="end">Dec 2021 – May 2023</span></div>
   <div class="row"><span>SDK Team</span><span class="mid">Santiago, Chile</span><span></span></div>
   <ul>
-    <li>Designed and implemented backend SDK infrastructure using AWS and microservices architecture. Used in 5+ major banking apps.</li>
-    <li>Developed a company-wide TTL message queuing tool.</li>
-    <li>Developed QR Payment service that allows users to pay using their phones in 10 seconds on average, MAU of 20K.</li>
+    <li>Designed the backend SDK infrastructure on AWS microservices, including its custom OAuth flow. It's embedded in 5+ major Chilean banking apps.</li>
+    <li>Built the QR payment service from zero: 10-second average payment and 20K MAU at launch, the base for its later 15x growth.</li>
+    <li>Built a company-wide TTL message queuing tool used across teams.</li>
   </ul>
 </div>
 
@@ -83,8 +82,8 @@
   <div class="row title"><span>Senior Software Engineer</span><span class="mid">ResIT</span><span class="end">Nov 2020 – Dec 2021</span></div>
   <div class="row"><span></span><span class="mid">Santiago, Chile</span><span></span></div>
   <ul>
-    <li>Led a development team of 4 engineers. Worked with clients and designers to ensure app functionality, quickly delivering apps to validate and iterate with users.</li>
-    <li>Created a virtual queue for a large retail company, used daily by 5K clients.</li>
+    <li>Led a team of 4 engineers that shipped a virtual queue system for one of Chile's largest retail chains, used by 5K customers a day.</li>
+    <li>Worked directly with clients and designers to ship, validate and iterate on apps in short cycles.</li>
   </ul>
 </div>
 
@@ -92,7 +91,7 @@
   <div class="row title"><span>Software Developer</span><span class="mid">ResIT</span><span class="end">Jan 2018 – Nov 2020</span></div>
   <div class="row"><span></span><span class="mid">Santiago, Chile</span><span></span></div>
   <ul>
-    <li>Developed several apps for multiple fields, such as banking, HR, ERPs.</li>
+    <li>Built web and mobile apps for clients in banking, HR and ERP.</li>
   </ul>
 </div>
 
