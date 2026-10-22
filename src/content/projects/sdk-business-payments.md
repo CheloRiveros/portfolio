@@ -4,7 +4,7 @@ role: "Senior Software Engineer"
 company: "MACHBANK"
 timeline: "2026"
 stack: ["TypeScript", "Node.js", "Fastify", "Server-Driven UI", "AWS Lambda", "API Gateway", "Terraform"]
-summary: "Built the merchant payment flow of MACHBANK's embedded SDK — the create, authorize, execute, and receipt screens partner banking apps render for QR payments to businesses — entirely server-driven, with fraud prevention, regulatory authentication, and experimentation built in."
+summary: "Built the merchant payment flow of MACHBANK's embedded SDK — the create, authorize, execute, and receipt screens partner banking apps render for QR payments to businesses — entirely server-driven, with fraud prevention and regulatory authentication built in."
 impact: "A full payment flow inside partner apps that product can change without a single app release."
 featured: true
 order: 35
@@ -26,7 +26,7 @@ MACHBANK's SDK lets partner banking apps offer MACH payments inside their own ap
 **Observability from day one.** Every authorization outcome and every flow close emits a structured analytics event. The SDK logs carry request arguments and sanitized inputs, so a failed payment can be traced from the gateway to the provider.
 
 **Platform pieces around the flow.**
-- Started the SDK's A/B testing service, so screen variants can be served per user from the same backend.
+- Bootstrapped the SDK's A/B testing service, including its infrastructure in every environment. This lays the groundwork for serving server-driven screen variants per user.
 - Built an orchestration service for pre-production environments so the SDK can be exercised end-to-end before release.
 - Shipped Terraform configuration for each new service across staging and production.
 
