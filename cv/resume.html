@@ -47,7 +47,7 @@
   </div>
 </header>
 
-<p class="summary">Full-stack Software Engineer with 8+ years building payment systems and developer platforms at MACH, Chile's leading fintech, and BCI. Built a QR payment service that grew 15x to 300K DAU, cut authentication latency 20x, and led the award-winning Server-Driven UI framework that took 4–6 week mobile releases out of the path for UI changes in 5+ partner banking apps. Leads teams, mentors engineers, and owns systems end-to-end, from architecture to production observability. Open to relocation.</p>
+<p class="summary">Full-stack Software Engineer with 8+ years building payment systems and developer platforms at MACH, Chile's leading fintech, and BCI. Built a QR payment service that grew 15x to 300K DAU, cut authentication latency 20x, and led the award-winning Server-Driven UI framework that took 4–6 week mobile releases out of the path for UI changes in 5+ partner banking apps. Now builds AI agent workflows that take features from design to tested pull request. Mentors engineers and owns systems end-to-end, from architecture to production observability.</p>
 
 <h2>Work Experience</h2>
 
@@ -55,16 +55,13 @@
   <div class="row title"><span>Senior Software Engineer</span><span class="mid">MACH · BCI</span><span class="end">May 2023 - Present</span></div>
   <div class="row"><span>Payments &amp; SDK teams</span><span class="mid">Santiago, Chile</span><span></span></div>
   <ul>
-    <li>Cut feature time-to-market by over a month by leading a team of 7 to build a Server-Driven UI framework: UI changes in partner banking apps ship with a backend deploy instead of a 4–6 week mobile release. Won the company's EPIC Project Award.</li>
-    <li>Scaled it in 2026 into a platform shared by web, iOS and Android (19 releases in 3 months): one TypeScript contract that generates JSON Schema, Kotlin and Swift. Shrank generated code 93% (315K → 21K lines) and made adding a component a ~30x smaller change.</li>
-    <li>Migrated production payment BFFs onto the new platform, proving output equivalence with parity tests across every payment screen. Turned a same-day rollback caused by older Android clients into a contract-level fix, shipped as v2.0.</li>
+    <li>Built an AI agent workflow (Claude Code plugins + GitHub Actions) that takes a banking app flow from Figma to a tested backend pull request: a readiness gate flags what design, product and backend still owe, agents plan and implement, CI enforces shared standards across 24 backend services, and every flow is walked on Android and iOS emulators with video. Turns weeks of manual work into a reviewed PR in hours (~19 min and ~US$6 per flow plan); adopted by 2 teams.</li>
+    <li>Evaluated it like a product, not a demo: replayed past runs to score every readiness rule (89.7% recall on real gaps), dropped rules that caught nothing alone, and compared models and inputs on cost and accuracy (27% cheaper, fewer assumptions on multi-story flows).</li>
+    <li>Cut feature time-to-market by over a month with a Server-Driven UI framework I designed and drove with a team of 7: UI changes in partner banking apps ship with a backend deploy instead of a 4–6 week mobile release (EPIC Project Award). Scaled it in 2026 into one TypeScript contract that generates JSON Schema, Kotlin and Swift for web, iOS and Android, shrinking generated code 93% (315K → 21K lines).</li>
     <li>Grew QR payments 15x (20K → 300K DAU) by adding acquirers, payment methods and features to the service I built from zero.</li>
     <li>Cut SDK authentication latency 20x (2s → &lt;100ms) by replacing a database-backed OAuth flow with stateless JWTs and removing a network hop from every request.</li>
     <li>Built real-time monitoring for third-party payment providers, so outages trigger alerts instead of arriving as support tickets. Moved it to OpenTelemetry in 2026 and found a version drift corrupting runtime metrics in 12 of 203 services.</li>
-    <li>Shipped BCI's debit card renewal platform to production (Java, Spring Boot, Kubernetes, Azure), sized for ~90K cards a month. Own the logistics job that triggers physical card production; closed a credit-limit policy gap in the mobile credit card API.</li>
-    <li>Built the SDK's server-driven merchant payment flow for partner banking apps, with fraud prevention and regulatory authentication built in.</li>
-    <li>Automated daily settlement with a public-transport payment provider using an event-driven state machine with exactly-once steps. Delivered parking payments for a major retail chain.</li>
-    <li>Built an AI-powered CLI the backend team adopted and extended, cutting manual reviews from minutes to seconds. Mentor engineers and run technical interviews.</li>
+    <li>Shipped payment and banking products end to end: BCI's debit card renewal platform (Java, Spring Boot, Kubernetes, Azure; ~90K cards a month), the SDK's merchant payment flow with fraud prevention and regulatory authentication, and an event-driven daily settlement with exactly-once steps for a public-transport provider.</li>
   </ul>
 </div>
 
@@ -101,7 +98,8 @@
   <li><b>Frameworks &amp; Libraries</b>: Node.js, Fastify, Zod, React, React Native, Angular, Spring Boot, Ruby on Rails, GraphQL.</li>
   <li><b>Databases</b>: PostgreSQL, MongoDB, DynamoDB, MySQL.</li>
   <li><b>Tools &amp; DevOps</b>: AWS (ECS, Lambda, S3, SNS, SQS, ElastiCache), Azure, Kubernetes, Terraform, Docker, Redis, Kafka, OpenTelemetry, GitHub Actions, Jenkins.</li>
-  <li><b>Key Skills</b>: System Design, API Development, Developer Platforms, Observability, Cloud Infrastructure, Team Leadership.</li>
+  <li><b>AI</b>: Claude Code (plugins, skills, agents in CI), MCP, LLM evaluation, cost control.</li>
+  <li><b>Key Skills</b>: System Design, AI Engineering, API Development, Developer Platforms, Observability, Cloud Infrastructure, Team Leadership.</li>
 </ul>
 
 <h2>Education and Certifications</h2>
