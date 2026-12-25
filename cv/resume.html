@@ -47,21 +47,21 @@
   </div>
 </header>
 
-<p class="summary">Full-stack Software Engineer with 8+ years building payment systems and developer platforms at MACH, Chile's leading fintech, and BCI. Built a QR payment service that grew 15x to 300K DAU, cut authentication latency 20x, and led the award-winning Server-Driven UI framework that took 4–6 week mobile releases out of the path for UI changes in 5+ partner banking apps. Now builds AI agent workflows that take features from design to tested pull request. Mentors engineers and owns systems end-to-end, from architecture to production observability.</p>
-
 <h2>Work Experience</h2>
 
 <div class="job">
   <div class="row title"><span>Senior Software Engineer</span><span class="mid">MACH · BCI</span><span class="end">May 2023 - Present</span></div>
   <div class="row"><span>Payments &amp; SDK teams</span><span class="mid">Santiago, Chile</span><span></span></div>
   <ul>
-    <li>Built an AI agent workflow (Claude Code plugins + GitHub Actions) that takes a banking app flow from Figma to a tested backend pull request: a readiness gate flags what design, product and backend still owe, agents plan and implement, CI enforces shared standards across 24 backend services, and every flow is walked on Android and iOS emulators with video. Turns weeks of manual work into a reviewed PR in hours (~19 min and ~US$6 per flow plan); adopted by 2 teams.</li>
-    <li>Evaluated it like a product, not a demo: replayed past runs to score every readiness rule (89.7% recall on real gaps), dropped rules that caught nothing alone, and compared models and inputs on cost and accuracy (27% cheaper, fewer assumptions on multi-story flows).</li>
-    <li>Cut feature time-to-market by over a month with a Server-Driven UI framework I designed and drove with a team of 7: UI changes in partner banking apps ship with a backend deploy instead of a 4–6 week mobile release (EPIC Project Award). Scaled it in 2026 into one TypeScript contract that generates JSON Schema, Kotlin and Swift for web, iOS and Android, shrinking generated code 93% (315K → 21K lines).</li>
-    <li>Grew QR payments 15x (20K → 300K DAU) by adding acquirers, payment methods and features to the service I built from zero.</li>
-    <li>Cut SDK authentication latency 20x (2s → &lt;100ms) by replacing a database-backed OAuth flow with stateless JWTs and removing a network hop from every request.</li>
-    <li>Built real-time monitoring for third-party payment providers, so outages trigger alerts instead of arriving as support tickets. Moved it to OpenTelemetry in 2026 and found a version drift corrupting runtime metrics in 12 of 203 services.</li>
-    <li>Shipped payment and banking products end to end: BCI's debit card renewal platform (Java, Spring Boot, Kubernetes, Azure; ~90K cards a month), the SDK's merchant payment flow with fraud prevention and regulatory authentication, and an event-driven daily settlement with exactly-once steps for a public-transport provider.</li>
+    <li>Created an agentic workflow of 7 Claude Code skills plus CI that covers the whole development of an app flow: from Jira and Figma, to UI components in Compose and SwiftUI, a backend pull request with tests, and QA on Android and iOS simulators.</li>
+    <li>Used by 2 teams: a flow that took weeks now reaches a draft PR in hours, and every flow is checked against Figma and the acceptance criteria.</li>
+    <li>Designed the backend of a Server-Driven UI framework for our SDK, used by 5+ banking apps: screen and flow changes that took months now ship instantly from the backend. EPIC Project Award.</li>
+    <li>Moved backend and frontend contracts into one shared repository, so new components follow one standard process. That's how we add banners, promotions and new acquirers without an app release.</li>
+    <li>Built a QR payment service from zero with one common interface for acquirers, so each new one plugs in without redesigning the backend. Daily users grew 15x (20K → 300K).</li>
+    <li>Cut SDK auth latency from 3–4s to under 100ms (30x+) by redesigning it around JWTs: no database write when issuing tokens, and token checks in an API Gateway authorizer.</li>
+    <li>Built monitoring for every third-party payment provider, so we could tell users within minutes when one was down. Later moved it to OpenTelemetry as one standard every bank on our SDK can adopt.</li>
+    <li>Automated the daily settlement with public-transport payment providers, ~10 hours a week of manual work for our process lead: an event-driven, step-by-step process that handles each provider's cut-off times and Chilean holidays, reconciles amounts, and safely retries failed steps.</li>
+    <li>Also shipped BCI's debit card renewal platform (~90K cards a month) and the SDK's merchant payments.</li>
   </ul>
 </div>
 
