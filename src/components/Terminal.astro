@@ -1,0 +1,342 @@
+---
+import { getCollection } from 'astro:content';
+
+const systems = [
+  { slug: 'qr-payment-platform', metric: '20K → 300K daily users', desc: 'QR payment service built from zero' },
+  { slug: 'server-driven-ui-framework', metric: 'months → instant', desc: 'Server-Driven UI backend · 5+ banking apps · EPIC award' },
+  { slug: 'partner-auth-service', metric: '3–4s → <100ms', desc: 'SDK auth redesigned around JWTs' },
+  { slug: 'agent-workflow', metric: 'weeks → hours', desc: '7 Claude Code skills: Jira + Figma → PR + simulator QA', href: '/#about' },
+  { slug: 'provider-monitoring', metric: 'minutes to detect', desc: 'Provider monitoring, now an OpenTelemetry standard' },
+  { slug: 'sdk-business-payments', metric: '0 app releases', desc: 'Merchant payments inside partner banking apps' },
+].map(s => ({ ...s, href: s.href ?? `/projects/${s.slug}` }));
+
+const posts = (await getCollection('blog'))
+  .filter(p => !p.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .map(p => ({ slug: p.slug, title: p.data.title }));
+
+const projectSlugs = (await getCollection('projects')).map(p => p.slug);
+const prompt = 'marcelo@santiago:~$';
+---
+
+<section class="hero" aria-label="Introduction">
+  <div class="tube">
+    <canvas class="fx" aria-hidden="true"></canvas>
+    <div class="screen" id="term">
+      <div class="boot" aria-hidden="true">
+        <p data-seq data-type="fast">MR-BIOS v8 · mem check 300000 DAU ..... OK</p>
+        <p data-seq data-type="fast">mounting /payments /platform /ai .. OK</p>
+        <p data-seq data-type="fast">uplink santiago → world .......... OK</p>
+      </div>
+
+      <p class="ln" data-seq><span class="ps">{prompt}</span> <span data-type>whoami</span></p>
+      <h1 class="big" data-seq>Marce<span class="kl">l</span>o<br />Riveros</h1>
+      <p class="role" data-seq>Senior Software Engineer · payments, developer platforms &amp; AI agent workflows</p>
+      <p class="intro dim" data-seq>
+        Full-stack Engineer with 8+ years building high-performance systems, most recently at MACH and BCI,
+        Chile's leading fintech and one of its largest banks. I've scaled payment platforms to 300K DAU, cut auth
+        latency 30x, and built AI agent workflows that take a new app flow from design to a tested pull request.
+      </p>
+
+      <nav class="cmds" aria-label="Quick commands" data-seq>
+        <a class="cmd cmd-primary" href="/resume.pdf" target="_blank" rel="noopener" data-burst>
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l6 4-6 4z" fill="currentColor" /></svg>open resume
+        </a>
+        <a class="cmd" href="/projects" data-burst>ls projects</a>
+        <a class="cmd" href="/blog" data-burst>writing</a>
+        <a class="cmd" href="#contact" data-burst>contact</a>
+      </nav>
+
+      <p class="ln" data-seq><span class="ps">{prompt}</span> <span data-type>ls systems</span></p>
+      <table class="sys" data-seq>
+        <caption class="sr-only">Systems I've built, with their results</caption>
+        <tbody>
+          {systems.map(s => (
+            <tr data-burst>
+              <td class="hot tabular">{s.metric}</td>
+              <td><a href={s.href} data-slug={s.slug}>{s.slug}/</a></td>
+              <td class="dim">{s.desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+
+      <div class="out" id="out" aria-live="polite"></div>
+
+      <label class="prompt" data-seq>
+        <span class="ps">{prompt}</span>
+        <input id="cli" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command, for example help" placeholder="type help" />
+        <span class="cur" aria-hidden="true"></span>
+      </label>
+    </div>
+    <button class="skip" type="button" hidden>skip intro ⏎</button>
+    <a href="#work" class="down" aria-label="Scroll to selected work">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+    </a>
+  </div>
+</section>
+
+<script is:inline define:vars={{ systems, posts, projectSlugs }}>
+(() => {
+  const term = document.getElementById('term');
+  const out = document.getElementById('out');
+  const cli = document.getElementById('cli');
+  const skipBtn = document.querySelector('.hero .skip');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  window.__burst = window.__burst || (() => {});
+
+  /* ---------- boot sequence: typed once per session, skippable ---------- */
+  const seq = [...term.querySelectorAll('[data-seq]')];
+  let skipping = false;
+  const wait = ms => new Promise(r => setTimeout(r, skipping ? 0 : ms));
+  async function typeInto(el, speed) {
+    const text = el.textContent; el.textContent = '';
+    for (const ch of text) { if (skipping) { el.textContent = text; return; } el.textContent += ch; await wait(speed + Math.random() * speed); }
+  }
+  async function boot() {
+    term.classList.add('booting'); skipBtn.hidden = false;
+    for (const el of seq) {
+      el.classList.add('on');
+      const t = el.matches('[data-type]') ? el : el.querySelector('[data-type]');
+      if (t) await typeInto(t, t.dataset.type === 'fast' ? 4 : 38);
+      await wait(el.matches('h1') ? 380 : el.matches('table') ? 260 : 140);
+    }
+    finish();
+  }
+  function finish() { skipping = true; term.classList.remove('booting'); seq.forEach(e => e.classList.add('on')); skipBtn.hidden = true; sessionStorage.setItem('booted', '1'); }
+  const skip = () => { if (term.classList.contains('booting')) finish(); };
+  skipBtn.addEventListener('click', skip);
+  addEventListener('keydown', skip, { once: true });
+  addEventListener('wheel', skip, { once: true, passive: true });
+  addEventListener('touchstart', skip, { once: true, passive: true });
+  if (!rm && !sessionStorage.getItem('booted') && !new URLSearchParams(location.search).has('skip')) boot();
+
+  /* ---------- commands ---------- */
+  const commands = ['help', 'whoami', 'ls systems', 'ls projects', 'open ', 'resume', 'writing', 'contact', 'clear'];
+  const slugs = [...new Set([...systems.map(s => s.slug), ...projectSlugs])];
+  function print(html, cls = '') { const d = document.createElement('div'); d.className = 'ln ' + cls; d.innerHTML = html; out.appendChild(d); age(); cli.scrollIntoView({ block: 'nearest' }); return d; }
+  function age() { const lines = [...out.children]; lines.forEach((l, i) => l.classList.toggle('ghost', i < lines.length - 8)); }
+  const go = (href, delay = 450) => { window.__burst(); setTimeout(() => { location.href = href; }, rm ? 0 : delay); };
+
+  function run(raw) {
+    const c = raw.trim().replace(/\s+/g, ' ');
+    const lc = c.toLowerCase();
+    print(`<span class="ps">marcelo@santiago:~$</span> ${esc(c)}`, 'echo');
+    if (!lc) return;
+    if (lc === 'help') print('commands: <b>whoami</b> · <b>ls systems</b> · <b>open &lt;system&gt;</b> · <b>resume</b> · <b>writing</b> · <b>contact</b> · <b>clear</b><br><span class="dim">tab completes · ↑ ↓ history</span>');
+    else if (lc === 'whoami') print('Marcelo Riveros · Senior Software Engineer · Santiago de Chile<br><span class="dim">payments, developer platforms &amp; AI agent workflows at MACH and BCI</span>');
+    else if (lc === 'ls' || lc === 'ls systems' || lc === 'systems') print(systems.map(s => `<span class="hot">${esc(s.metric)}</span> &nbsp;<a href="${s.href}">${s.slug}/</a>`).join('<br>'));
+    else if (lc === 'ls projects' || lc === 'projects') { print('→ /projects'); go('/projects'); }
+    else if (lc.startsWith('open ') || lc.startsWith('cd ')) {
+      const slug = lc.split(' ')[1].replace(/\/$/, '');
+            const hit = slugs.includes(slug) ? slug : (slugs.filter(s => s.includes(slug)).length === 1 ? slugs.find(s => s.includes(slug)) : null);
+      const sysHit = systems.find(s => s.slug === hit);
+      const href = sysHit ? sysHit.href : hit ? `/projects/${hit}` : null;
+      if (href) { print(`opening ${esc(hit)} …`, 'hot'); go(href); } else print(`open: no such system: ${esc(slug)} <span class="dim">(try ls systems)</span>`);
+    }
+    else if (lc === 'resume' || lc === 'open resume' || lc === 'cat resume.pdf') { print('opening resume.pdf …', 'hot'); window.__burst(); window.open('/resume.pdf', '_blank', 'noopener'); }
+    else if (lc === 'writing' || lc === 'blog' || lc === 'ls writing') print(posts.map(p => `<a href="/blog/${p.slug}">${esc(p.title)}</a>`).join('<br>'));
+    else if (lc === 'contact') print('<a href="https://github.com/CheloRiveros" target="_blank" rel="noopener">github.com/CheloRiveros</a><br><a href="https://linkedin.com/in/marceloriveros" target="_blank" rel="noopener">linkedin.com/in/marceloriveros</a><br><a href="mailto:marceloriverosmoya@gmail.com">marceloriverosmoya@gmail.com</a>');
+    else if (lc === 'clear') { out.innerHTML = ''; }
+    else print(`command not found: ${esc(c)} <span class="dim">· try help</span>`);
+  }
+
+  const fit = () => { cli.style.width = Math.max(cli.value ? cli.value.length + 1 : 10, 2) + 'ch'; };
+  cli.addEventListener('input', fit);
+  const hist = []; let hi = 0;
+  cli.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const v = cli.value; if (v.trim()) hist.push(v); hi = hist.length; cli.value = ''; fit(); run(v); }
+    else if (e.key === 'ArrowUp') { if (hi > 0) { hi--; cli.value = hist[hi]; fit(); } e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { if (hi < hist.length) { hi++; cli.value = hist[hi] ?? ''; fit(); } e.preventDefault(); }
+    else if (e.key === 'Tab' && cli.value) {
+      setTimeout(fit);
+      const v = cli.value.toLowerCase();
+      e.preventDefault();
+      let m;
+      if (v.startsWith('open ')) { const q = v.slice(5); m = slugs.filter(s => s.startsWith(q)); if (!m.length) m = slugs.filter(s => s.includes(q)); m = m.map(s => 'open ' + s); }
+      else m = commands.filter(p => p.startsWith(v));
+      if (m.length === 1) cli.value = m[0];
+      else if (m.length > 1) print(m.map(esc).join(' &nbsp; '), 'dim');
+    }
+  });
+  term.addEventListener('click', e => { if (!e.target.closest('a,button') && !getSelection().toString()) cli.focus({ preventScroll: true }); });
+})();
+</script>
+
+<script>
+  /* Molten current behind the glass: a flow field of short amber strokes the pointer stirs. */
+  const canvas = document.querySelector<HTMLCanvasElement>('.hero .fx')!;
+  const ctx = canvas.getContext('2d')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  let W = 0, H = 0, t = 0, mx = -1e4, my = -1e4, vx = 0, vy = 0, running = false, visible = true;
+  type P = { x: number; y: number; hot: boolean; a: number };
+  let parts: P[] = [];
+  let bursts: { x: number; y: number; age: number }[] = [];
+
+  function resize() {
+    W = canvas.width = canvas.clientWidth * dpr;
+    H = canvas.height = canvas.clientHeight * dpr;
+    const n = Math.round(Math.min(3400, (canvas.clientWidth * canvas.clientHeight) / 330));
+    parts = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, hot: i % 7 === 0, a: Math.random() * 0.5 + 0.15 }));
+    ctx.fillStyle = '#070502'; ctx.fillRect(0, 0, W, H);
+  }
+  // Rightward bias keeps the left text column calmer.
+  const field = (x: number, y: number) => {
+    const k = 0.0016 / dpr;
+    return Math.sin(x * k + t * 0.6) * Math.cos(y * k * 1.3 - t * 0.4) * 2 + Math.sin((x + y) * k * 0.7 + t) * 1.2;
+  };
+  function frame() {
+    if (!running) return;
+    t += 0.008;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(7,5,2,0.045)'; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineWidth = 1.5 * dpr;
+    const R = (150 * dpr) ** 2;
+    for (const p of parts) {
+      const a = field(p.x, p.y);
+      let ux = Math.cos(a) * 1.2 * dpr, uy = Math.sin(a) * 1.2 * dpr;
+      const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+      if (d2 < R) { const q = 1 - d2 / R; ux += vx * 0.12 * q - dy * 0.02 * q; uy += vy * 0.12 * q + dx * 0.02 * q; }
+      for (const b of bursts) {
+        const ex = p.x - b.x, ey = p.y - b.y, ed = Math.hypot(ex, ey) + 1;
+        if (ed < 240 * dpr) { ux += (ex / ed) * 2.6 * dpr; uy += (ey / ed) * 2.6 * dpr; p.hot = true; }
+      }
+      const ox = p.x, oy = p.y; p.x += ux; p.y += uy;
+      if (p.x < 0 || p.x > W || p.y < 0 || p.y > H) { p.x = Math.random() * W; p.y = Math.random() * H; p.hot = Math.random() < 0.14; continue; }
+      const fade = 0.2 + 1.1 * (p.x / W) ** 1.4; // dimmer behind the text column
+      ctx.strokeStyle = p.hot ? `rgba(255,90,54,${p.a * 0.75 * fade})` : `rgba(255,170,60,${p.a * 0.62 * fade})`;
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(p.x, p.y); ctx.stroke();
+    }
+    vx *= 0.9; vy *= 0.9;
+    bursts = bursts.filter(b => ++b.age < 50);
+    requestAnimationFrame(frame);
+  }
+  function setRunning() {
+    const should = visible && !document.hidden && !reduced;
+    if (should && !running) { running = true; requestAnimationFrame(frame); }
+    else if (!should) running = false;
+  }
+  function burstAt(clientX: number, clientY: number) {
+    const r = canvas.getBoundingClientRect();
+    bursts.push({ x: (clientX - r.left) * dpr, y: (clientY - r.top) * dpr, age: 0 });
+  }
+  (window as any).__burst = () => burstAt(innerWidth * 0.7, innerHeight * 0.45);
+
+  resize();
+  addEventListener('resize', resize);
+  addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    const nx = (e.clientX - r.left) * dpr, ny = (e.clientY - r.top) * dpr;
+    vx = nx - mx; vy = ny - my; if (Math.abs(vx) > 200) vx = vy = 0; mx = nx; my = ny;
+  });
+  document.querySelectorAll<HTMLElement>('.hero [data-burst]').forEach(el =>
+    el.addEventListener('mouseenter', () => { const b = el.getBoundingClientRect(); burstAt(b.right + 80, b.top + b.height / 2); })
+  );
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; setRunning(); }).observe(canvas);
+  document.addEventListener('visibilitychange', setRunning);
+  if (reduced) { // a still, faint current instead of motion
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 40; i++) { for (const p of parts) { const a = field(p.x, p.y); const ox = p.x, oy = p.y; p.x += Math.cos(a) * 2 * dpr; p.y += Math.sin(a) * 2 * dpr; ctx.strokeStyle = `rgba(255,170,60,${p.a * 0.08 * (p.x / W)})`; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(p.x, p.y); ctx.stroke(); } }
+  }
+  setRunning();
+</script>
+
+<style>
+  .hero { min-height: 100svh; padding: 64px 14px 14px; box-sizing: border-box; display: flex; }
+  .tube {
+    position: relative; flex: 1; border-radius: 26px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 45%, #1a1006 0%, #0b0703 60%, #030201 100%);
+    box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.9), 0 0 0 1px #2a1d0e, 0 30px 80px -30px rgba(255, 150, 40, 0.18);
+  }
+  .tube::after { /* scanlines */
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.26) 0 1px, transparent 1px 3px);
+  }
+  .tube::before { /* rolling refresh band */
+    content: ""; position: absolute; left: 0; right: 0; height: 160px; top: -160px; z-index: 3; pointer-events: none;
+    background: linear-gradient(transparent, rgba(255, 170, 60, 0.05), transparent);
+    animation: roll 8s linear infinite;
+  }
+  @keyframes roll { to { top: 100%; } }
+  .fx { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.95; z-index: 0; }
+
+  .screen {
+    position: relative; z-index: 2;
+    padding: clamp(20px, 3vw, 40px) clamp(20px, 4.5vw, 68px) 80px;
+    font-family: "Martian Mono", ui-monospace, monospace; font-size: 14px; line-height: 1.7; color: #ffb347;
+    text-shadow: 0 0 2px rgba(255, 179, 71, 0.9), 0 0 14px rgba(255, 150, 40, 0.45);
+    animation: flick 5s infinite;
+  }
+  @keyframes flick { 0%, 97%, 100% { opacity: 1; } 98% { opacity: 0.88; } 99% { opacity: 0.96; } }
+  .screen p { margin: 0; }
+  .boot p { white-space: nowrap; overflow: hidden; }
+  .boot p, .dim, .ps { color: #a8752f; text-shadow: 0 0 6px rgba(255, 140, 30, 0.25); }
+  .hot { color: #ff6a3d; text-shadow: 0 0 3px rgba(255, 106, 61, 0.9), 0 0 16px rgba(255, 90, 54, 0.6); }
+
+  .big {
+    font: 800 clamp(48px, 9.4vw, 132px)/0.9 "Martian Mono", ui-monospace, monospace;
+    letter-spacing: -0.045em; text-transform: uppercase; margin: 8px 0 10px; color: #ffbd5c;
+  }
+  .big .kl { margin-inline: -0.13em; }
+  .role { color: #ffcf8a; font-weight: 600; }
+  .intro { max-width: 78ch; margin: 4px 0 14px !important; font-size: 13px; }
+  .sys { border-collapse: collapse; margin: 2px 0 10px; }
+  .sys td { padding: 2px 26px 2px 0; vertical-align: top; }
+  .sys tr { transition: background-color .25s; }
+  .sys tr:hover { background: rgba(255, 179, 71, 0.07); }
+  .sys a { color: inherit; text-decoration: none; }
+  .sys a:hover, .sys a:focus-visible { color: #ffe0b0; text-decoration: underline; }
+  .screen a:focus-visible, .skip:focus-visible, .down:focus-visible { outline: 1px solid #ffb347; outline-offset: 3px; }
+
+  .cmds { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .cmd {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; color: #ffd08a; text-decoration: none;
+    border: 1px solid #6b4718; transition: background-color .2s, color .2s;
+  }
+  .cmd svg { width: 9px; height: 9px; }
+  .cmd:hover, .cmd:focus-visible { background: #ffb347; color: #140b02; text-shadow: none; outline: none; }
+  .cmd-primary { border-color: #ffb347; color: #ffe0b0; box-shadow: 0 0 18px rgba(255, 170, 60, 0.25), inset 0 0 12px rgba(255, 170, 60, 0.12); }
+
+  .out .ln { transition: opacity 1.4s; }
+  .out .ghost { opacity: 0.35; }
+  .out a { color: #ffd08a; }
+  .out b { color: #ffd08a; font-weight: 600; }
+  .prompt { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .prompt input { flex: none; width: 10ch; max-width: 70%; background: none; border: 0; outline: none; font: inherit; color: #ffe0b0; text-shadow: inherit; caret-color: transparent; padding: 0; }
+  .prompt input::placeholder { color: #a8752f; text-shadow: none; }
+  .prompt input:focus::placeholder { color: transparent; }
+  .cur { width: 0.6em; height: 1.15em; background: #ffb347; box-shadow: 0 0 12px #ffb347; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* boot state: everything is visible by default; JS hides and replays it */
+  .booting [data-seq]:not(.on) { visibility: hidden; }
+  .booting .out, .booting .prompt:not(.on) { visibility: hidden; }
+
+  .skip, .down {
+    position: absolute; z-index: 4; font: 11px "Martian Mono", monospace; color: #a8752f; background: none; border: 0; cursor: pointer;
+  }
+  .skip { right: 28px; top: 22px; border: 1px solid #4a3214; padding: 6px 10px; }
+  .skip:hover { color: #ffb347; border-color: #ffb347; }
+  .down { right: 50%; transform: translateX(50%); bottom: 14px; width: 36px; height: 36px; color: #a8752f; animation: nudge 2.4s ease-in-out infinite; }
+  .down:hover { color: #ffb347; }
+  @keyframes nudge { 50% { transform: translate(50%, 5px); } }
+
+  @media (max-width: 767px) {
+    .hero { padding: 58px 6px 6px; }
+    .tube { border-radius: 16px; }
+    .screen { font-size: 12px; padding-bottom: 64px; }
+    .intro { font-size: 12px; }
+    .boot p { font-size: 10px; }
+    .big { margin: 10px 0 8px; }
+    .sys, .sys tbody, .sys tr, .sys td { display: block; }
+    .sys tr { padding: 6px 0; border-bottom: 1px solid rgba(255, 179, 71, 0.12); }
+    .sys td { padding: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tube::before, .screen, .down, .cur { animation: none; }
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-title: "How We Cut Auth Latency 20x by Removing the Database"
+title: "How We Cut Auth Latency 30x by Removing the Database"
 date: 2024-09-01
 description: "The story of rewriting MACHBANK's SDK channel authentication layer — what profiling revealed about a six-phase OAuth PKCE flow backed by MongoDB, why the Lambda authorizer was calling a microservice on every single request, and the specific decisions that eliminated both bottlenecks."
 draft: false
@@ -227,7 +227,7 @@ Total per-request (after session creation):              <5ms
 Session creation (first call only):                      ~90ms
 ```
 
-The 20x improvement came from removing work from the hot path — not from making the remaining work faster.
+The 30x improvement came from removing work from the hot path — not from making the remaining work faster.
 
 ## What We'd Change
 

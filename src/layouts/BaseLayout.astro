@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title = 'Marcelo Riveros — Senior Software Engineer',
-  description = 'Senior Software Engineer with 6+ years building payment infrastructure and fintech systems in Chile.',
+  description = 'Senior Software Engineer with 8+ years building payment systems, developer platforms and AI agent workflows at MACH and BCI.',
   ogImage = '/og/default.png',
 } = Astro.props;
 
@@ -17,22 +17,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="canonical" href={canonicalURL} />
-
-    <!-- Anti-flash theme script: runs before render -->
-    <script is:inline>
-      (function () {
-        const stored = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (stored === 'dark' || (!stored && prefersDark)) {
-          document.documentElement.classList.add('dark');
-        }
-      })();
-    </script>
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>
@@ -50,13 +39,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Fonts: Geist from bunny.net (privacy-safe) -->
+    <!-- Fonts: Geist from bunny.net; display and mono self-hosted -->
     <link rel="preconnect" href="https://fonts.bunny.net" />
-    <link href="https://fonts.bunny.net/css?family=geist:400,500,600,700|geist-mono:400,500" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=geist:400,500,600" rel="stylesheet" />
+    <link rel="preload" href="/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#0a0704" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body class="min-h-screen antialiased bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+  <body class="min-h-screen antialiased bg-ink text-bone font-sans">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn-primary">Skip to content</a>
     <slot />
   </body>
 </html>

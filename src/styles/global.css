@@ -2,38 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/chakra-petch-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/chakra-petch-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/chakra-petch-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/chakra-petch-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Martian Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("/fonts/martian-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Martian Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("/fonts/martian-mono-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
 @layer base {
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    @apply bg-slate-100 dark:bg-slate-900;
-  }
-  ::-webkit-scrollbar-thumb {
-    @apply bg-slate-300 dark:bg-slate-600 rounded-full;
-  }
+  html { color-scheme: dark; background: #0a0704; scroll-behavior: smooth; }
+  body { caret-color: #ffae3b; font-feature-settings: "ss01"; }
+  ::selection { background: #ffae3b; color: #0a0704; }
+  :focus-visible { outline: 2px solid #ffae3b; outline-offset: 3px; }
+  a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+  * { scrollbar-color: #4a3518 #0a0704; scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0a0704; }
+  ::-webkit-scrollbar-thumb { background: #4a3518; }
+  ::-webkit-scrollbar-thumb:hover { background: #c47a12; }
+  .tabular { font-variant-numeric: tabular-nums; }
 }
 
 @layer components {
+  /* Cut-corner chip: the world's tag */
   .tag {
-    @apply inline-block px-2 py-0.5 rounded text-xs font-medium
-      bg-slate-100 text-slate-600 border border-slate-200
-      dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700;
+    @apply inline-block px-2.5 py-1 font-mono text-[11px] leading-none tracking-wide text-bone-dim bg-ink-800;
+    /* chips */
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
   }
-
-  .tag-accent {
-    @apply inline-block px-2 py-0.5 rounded text-xs font-medium
-      bg-violet-50 text-violet-700 border border-violet-200
-      dark:bg-accent/10 dark:text-accent-light dark:border-accent/30;
-  }
+  .tag-accent { @apply tag text-amber bg-amber/10; }
 
   .section-title {
-    @apply text-2xl font-bold text-slate-900 dark:text-slate-100 mb-8;
+    @apply font-display font-bold text-3xl md:text-4xl text-bone tracking-tight;
   }
 
-  .card {
-    @apply bg-white border border-slate-200 rounded-xl p-6
-      hover:border-slate-300 hover:shadow-sm transition-all
-      dark:bg-slate-900 dark:border-slate-800 dark:hover:border-slate-600 dark:hover:shadow-none;
+  /* Hairline frame with corner brackets */
+  .bracket { position: relative; }
+  .bracket::before, .bracket::after {
+    content: ""; position: absolute; width: 10px; height: 10px; pointer-events: none;
+    border-color: #ffae3b; transition: all .5s cubic-bezier(0.16, 1, 0.3, 1);
   }
+  .bracket::before { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+  .bracket::after { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2.5 font-display font-bold uppercase tracking-[0.08em] text-sm px-6 py-3.5 bg-amber text-ink transition-[background-color,box-shadow,transform] duration-300 ease-out-expo;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { @apply bg-amber-soft; transform: translateY(-1px); }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2.5 font-display font-bold uppercase tracking-[0.08em] text-sm px-6 py-3.5 text-bone border border-ink-600 transition-colors duration-300 ease-out-expo;
+  }
+  .btn-ghost:hover { @apply border-amber text-amber; }
+
+  .link-amber { @apply text-amber underline decoration-amber/40 hover:decoration-amber transition-colors; }
+
+  /* Long-form article styling shared by projects and blog */
+  .article {
+    @apply prose prose-invert max-w-none
+      prose-headings:font-display prose-headings:tracking-tight
+      prose-h2:text-2xl prose-h2:text-bone prose-h2:mt-14 prose-h2:mb-4
+      prose-h3:text-lg prose-h3:text-bone
+      prose-p:text-bone-dim prose-p:leading-[1.75]
+      prose-strong:text-bone prose-strong:font-semibold
+      prose-li:text-bone-dim prose-li:marker:text-amber
+      prose-a:text-amber prose-a:underline-offset-4 prose-a:decoration-amber/40 hover:prose-a:decoration-amber
+      prose-code:text-amber-soft prose-code:bg-ink-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.85em] prose-code:font-mono prose-code:font-normal prose-code:before:content-none prose-code:after:content-none
+      prose-pre:bg-ink-900 prose-pre:border prose-pre:border-ink-700 prose-pre:rounded-none prose-pre:text-sm
+      prose-blockquote:border-amber prose-blockquote:text-bone-dim
+      prose-hr:border-ink-700
+      prose-th:text-bone prose-td:text-bone-dim prose-thead:border-ink-600 prose-tr:border-ink-700;
+    font-size: 1.0625rem;
+  }
+  .article :where(table) { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

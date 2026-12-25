@@ -16,80 +16,39 @@ const { title, role, company, timeline, stack, summary, impact, relatedPost } = 
 
 <BaseLayout title={`${title} — Marcelo Riveros`} description={summary}>
   <Nav />
-  <main class="pt-24 px-6 pb-20">
+  <main id="main" class="pt-32 px-5 md:px-6 pb-24">
     <div class="max-w-3xl mx-auto">
-
-      <a href="/projects" class="inline-flex items-center gap-1.5 text-sm text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors mb-10">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
+      <a href="/projects" class="inline-flex items-center gap-2 font-mono text-[12px] text-bone-faint hover:text-amber transition-colors mb-12">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="square" d="M10 19l-7-7 7-7M3 12h18" /></svg>
         All projects
       </a>
 
-      <!-- Header -->
-      <header class="mb-12 pb-10 border-b border-slate-200 dark:border-slate-800">
-        <p class="text-xs font-mono text-slate-400 dark:text-slate-500 mb-3 uppercase tracking-widest">{company} · {timeline}</p>
-        <h1 class="text-4xl font-bold text-slate-900 dark:text-white mb-2 leading-tight">{title}</h1>
-        <p class="text-lg text-slate-500 dark:text-slate-400 mb-6">{role}</p>
+      <header class="mb-14 pb-12 border-b border-ink-700">
+        <p class="font-mono text-[11px] text-amber-dim tracking-[0.12em] uppercase mb-4">{company} · {timeline}</p>
+        <h1 class="font-display font-bold text-4xl md:text-6xl text-bone tracking-tight leading-[1.0] text-balance">{title}</h1>
+        <p class="text-lg text-bone-dim mt-4">{role}</p>
 
         {impact && (
-          <div class="flex items-start gap-3 bg-violet-50 dark:bg-accent/5 border border-violet-200 dark:border-accent/20 rounded-xl px-5 py-4 mb-6">
-            <svg class="w-4 h-4 text-violet-500 dark:text-accent-light mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-            </svg>
-            <p class="text-sm font-medium text-violet-700 dark:text-accent-light">{impact}</p>
+          <div class="bracket border border-amber/30 bg-amber/[0.04] px-5 py-4 mt-8">
+            <p class="font-mono text-[13px] leading-relaxed text-amber">{impact}</p>
           </div>
         )}
 
-        <div class="flex flex-wrap gap-2">
-          {stack.map(tech => (
-            <span class="tag-accent">{tech}</span>
-          ))}
+        <div class="flex flex-wrap gap-1.5 mt-8">
+          {stack.map(tech => <span class="tag-accent">{tech}</span>)}
         </div>
       </header>
 
       {relatedPost && (
-        <div class="mb-10 flex items-center gap-3 px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-          <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-          </svg>
-          <p class="text-sm text-slate-500 dark:text-slate-400">
-            I wrote about the decisions behind this project —
-            <a href={`/blog/${relatedPost}`} class="text-violet-600 dark:text-accent-light hover:underline font-medium">read the deep dive →</a>
-          </p>
-        </div>
+        <p class="mb-12 text-[15px] text-bone-dim border border-ink-700 px-5 py-4">
+          I wrote about the decisions behind this project:
+          <a href={`/blog/${relatedPost}`} class="link-amber font-medium">read the deep dive →</a>
+        </p>
       )}
 
-      <!-- Body -->
-      <article class="
-        prose prose-slate max-w-none dark:prose-invert
-
-        prose-h2:text-xl prose-h2:font-semibold prose-h2:text-slate-900 dark:prose-h2:text-white
-        prose-h2:mt-10 prose-h2:mb-4 prose-h2:pb-2
-        prose-h2:border-b prose-h2:border-slate-200 dark:prose-h2:border-slate-800
-
-        prose-p:text-slate-600 dark:prose-p:text-slate-400 prose-p:leading-relaxed prose-p:my-4
-
-        prose-strong:text-slate-800 dark:prose-strong:text-slate-200 prose-strong:font-semibold
-
-        prose-ul:my-4 prose-ul:space-y-2
-        prose-li:text-slate-600 dark:prose-li:text-slate-400 prose-li:leading-relaxed
-        prose-li:marker:text-violet-400 dark:prose-li:marker:text-accent
-
-        prose-code:text-violet-700 dark:prose-code:text-accent-light
-        prose-code:bg-violet-50 dark:prose-code:bg-slate-800
-        prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
-        prose-code:font-mono prose-code:before:content-none prose-code:after:content-none
-
-        prose-pre:bg-slate-900 dark:prose-pre:bg-slate-900
-        prose-pre:border prose-pre:border-slate-200 dark:prose-pre:border-slate-800
-        prose-pre:rounded-xl prose-pre:text-sm
-
-        prose-a:text-violet-600 dark:prose-a:text-accent-light prose-a:no-underline hover:prose-a:underline
-      ">
+      <article class="article">
         <Content />
       </article>
-
     </div>
   </main>
   <Footer />

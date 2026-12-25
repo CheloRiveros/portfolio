@@ -4,8 +4,8 @@ role: "Senior Software Engineer"
 company: "MACHBANK"
 timeline: "2024"
 stack: ["TypeScript", "Node.js", "Express", "JWT", "AWS Lambda", "AWS API Gateway", "MongoDB", "Node.js 22"]
-summary: "Redesigned MACHBANK's SDK authentication layer from a stateful, MongoDB-backed OAuth flow to a stateless JWT architecture — eliminating database lookups and a microservice network hop on every request, cutting endpoint latency from 2 seconds to under 100ms."
-impact: "20x latency reduction: 2000ms → <100ms on critical SDK authentication endpoints."
+summary: "Redesigned MACHBANK's SDK authentication layer from a stateful, MongoDB-backed OAuth flow to a stateless JWT architecture — eliminating database lookups and a microservice network hop on every request, cutting endpoint latency from 3–4 seconds to under 100ms."
+impact: "30x+ latency reduction: 3–4s → <100ms on critical SDK authentication endpoints."
 featured: true
 order: 20
 relatedPost: "auth-redesign"
@@ -135,4 +135,4 @@ The combined changes eliminated two compounding bottlenecks:
 | Per-request auth | 270–420ms+ per token refresh | <5ms |
 | Session creation | Every request | Once per session (30-day refresh TTL) |
 
-A **20x latency reduction** that lifted the performance ceiling across every SDK payment flow.
+A **30x+ latency reduction** that lifted the performance ceiling across every SDK payment flow.

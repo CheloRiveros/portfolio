@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Nav from '@/components/Nav.astro';
-import Hero from '@/components/Hero.astro';
+import Terminal from '@/components/Terminal.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import Footer from '@/components/Footer.astro';
 import { getCollection } from 'astro:content';
@@ -18,15 +18,14 @@ const latestPosts = (await getCollection('blog'))
 
 <BaseLayout>
   <Nav />
-  <main>
-    <Hero />
+  <main id="main">
+    <Terminal />
 
-    <!-- Featured Projects -->
-    <section class="px-6 py-20" id="projects">
-      <div class="max-w-5xl mx-auto">
-        <div class="flex items-center justify-between mb-8">
-          <h2 class="section-title mb-0">Featured Work</h2>
-          <a href="/projects" class="text-sm text-accent-light hover:underline">View all →</a>
+    <section class="px-5 md:px-6 pt-28 pb-24" id="work">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-end justify-between gap-6 mb-10">
+          <h2 class="section-title">Selected work</h2>
+          <a href="/projects" class="font-mono text-[12px] text-amber hover:text-amber-soft transition-colors">All projects →</a>
         </div>
         <div class="flex flex-col">
           {featuredProjects.map(project => (
@@ -45,75 +44,95 @@ const latestPosts = (await getCollection('blog'))
       </div>
     </section>
 
-    <!-- Latest Posts -->
     {latestPosts.length > 0 && (
-      <section class="px-6 py-20 border-t border-slate-200 dark:border-slate-800/50" id="blog">
-        <div class="max-w-5xl mx-auto">
-          <div class="flex items-center justify-between mb-8">
-            <h2 class="section-title mb-0">Latest Writing</h2>
-            <a href="/blog" class="text-sm text-accent-light hover:underline">View all →</a>
+      <section class="px-5 md:px-6 py-24 bg-ink-900 border-y border-ink-700" id="blog">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-[280px_1fr] gap-10">
+          <div>
+            <h2 class="section-title">Writing</h2>
+            <p class="text-bone-dim text-[15px] leading-relaxed mt-4 max-w-xs">Decisions behind the systems: what we tried, what broke, what shipped.</p>
+            <a href="/blog" class="inline-block font-mono text-[12px] text-amber hover:text-amber-soft transition-colors mt-6">All posts →</a>
           </div>
-          <div class="flex flex-col gap-4">
+          <ul>
             {latestPosts.map(post => (
-              <a href={`/blog/${post.slug}`} class="group flex items-start justify-between py-4 border-b border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
-                <div>
-                  <h3 class="text-slate-900 dark:text-slate-200 font-medium group-hover:text-violet-600 dark:group-hover:text-accent-light transition-colors">{post.data.title}</h3>
-                  <p class="text-sm text-slate-500 mt-1">{post.data.description}</p>
-                </div>
-                <time class="text-xs text-slate-600 ml-8 mt-1 flex-shrink-0 font-mono">
-                  {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
-                </time>
-              </a>
+              <li>
+                <a href={`/blog/${post.slug}`} class="group grid grid-cols-[1fr_auto] gap-6 py-6 border-b border-ink-700 first:pt-0">
+                  <span>
+                    <span class="block font-display font-bold text-xl text-bone group-hover:text-amber transition-colors duration-300">{post.data.title}</span>
+                    <span class="block text-[15px] text-bone-dim mt-1.5 leading-relaxed max-w-[62ch]">{post.data.description}</span>
+                  </span>
+                  <time class="font-mono text-[11px] text-amber-dim tabular pt-1.5" datetime={post.data.date.toISOString()}>
+                    {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
+                  </time>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     )}
 
-    <!-- About -->
-    <section class="px-6 py-20 border-t border-slate-200 dark:border-slate-800/50" id="about">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="section-title">About</h2>
-        <div class="grid md:grid-cols-2 gap-12">
-          <div class="prose prose-invert prose-slate max-w-none">
-            <p class="text-slate-400 leading-relaxed">
+    <section class="px-5 md:px-6 py-24" id="about">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-[1fr_360px] gap-14">
+        <div>
+          <h2 class="section-title mb-8">About</h2>
+          <div class="space-y-5 text-bone-dim text-[17px] leading-[1.75] max-w-[66ch]">
+            <p>
               I'm a Full-stack Engineer based in Santiago, Chile, with 8+ years building high-performance
               web and mobile applications. Most of my career has been at
-              <strong class="text-slate-200">MACH</strong>, Chile's leading fintech, where I've
+              <strong class="text-bone font-semibold">MACH</strong>, Chile's leading fintech, where I've
               gone from building the QR payment service from zero to designing and driving, with a team
               of 7, a Server-Driven UI framework that won the company's EPIC Project Award.
             </p>
-            <p class="text-slate-400 leading-relaxed mt-4">
+            <p>
               In 2026 I helped turn that framework into a cross-platform platform shared by web, iOS
               and Android, moved our payment services' provider monitoring to OpenTelemetry, shipped
-              <strong class="text-slate-200">BCI</strong>'s card renewal platform to production, and built an AI agent
+              <strong class="text-bone font-semibold">BCI</strong>'s card renewal platform to production, and built an AI agent
               workflow that takes a new app flow from Jira and Figma to a pull request and simulator QA.
             </p>
-            <p class="text-slate-400 leading-relaxed mt-4">
+            <p>
               I care about measurable outcomes: 15x DAU growth, 30x latency reduction, screen
               changes shipped instantly instead of in months. I also care about the people around me — I mentor engineers,
               run technical interviews, and build internal tools that make the whole team faster.
             </p>
-            <p class="text-slate-400 leading-relaxed mt-4">
+            <p>
               I hold a B.Sc. in Computer Science from Pontifical Catholic University of Chile and
               an Oracle Java SE Developer certification (2025).
             </p>
           </div>
+        </div>
 
-          <div>
-            <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-4">Technologies</h3>
-            <div class="flex flex-wrap gap-2">
-              {[
-                'TypeScript', 'JavaScript', 'Java', 'Kotlin', 'Swift', 'Python', 'Ruby',
-                'Node.js', 'Fastify', 'Zod', 'React', 'React Native', 'Spring Boot', 'Ruby on Rails',
-                'AWS (ECS, Lambda, S3, SQS, SNS)', 'Azure', 'Kubernetes', 'Terraform', 'Docker', 'Redis', 'Kafka',
-                'OpenTelemetry', 'PostgreSQL', 'MongoDB', 'DynamoDB',
-                'Microservices', 'System Design', 'Team Leadership'
-              ].map(tech => (
-                <span class="tag">{tech}</span>
-              ))}
-            </div>
+        <div class="md:pt-2">
+          <h3 class="font-mono text-[11px] text-bone-faint tracking-[0.14em] uppercase mb-5">Technologies</h3>
+          <div class="flex flex-wrap gap-1.5">
+            {[
+              'TypeScript', 'JavaScript', 'Java', 'Kotlin', 'Swift', 'Python', 'Ruby',
+              'Node.js', 'Fastify', 'Zod', 'React', 'React Native', 'Spring Boot', 'Ruby on Rails',
+              'AWS (ECS, Lambda, S3, SQS, SNS)', 'Azure', 'Kubernetes', 'Terraform', 'Docker', 'Redis', 'Kafka',
+              'OpenTelemetry', 'PostgreSQL', 'MongoDB', 'DynamoDB',
+              'Microservices', 'System Design', 'Team Leadership'
+            ].map(tech => (
+              <span class="tag">{tech}</span>
+            ))}
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-6 pb-28" id="contact">
+      <div class="max-w-6xl mx-auto bracket border border-ink-700 px-6 md:px-14 py-14 md:py-16 grid md:grid-cols-[1fr_auto] gap-10 items-end">
+        <div>
+          <h2 class="font-display font-bold text-4xl md:text-6xl text-bone tracking-tight leading-[0.95]">Everything in<br />one PDF.</h2>
+          <p class="text-bone-dim text-[17px] leading-relaxed mt-5 max-w-[52ch]">
+            Roles, results and stack on two pages. Or write to
+            <a href="mailto:marceloriverosmoya@gmail.com" class="link-amber">marceloriverosmoya@gmail.com</a>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Open resume
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="square" d="M7 17L17 7M8 7h9v9" /></svg>
+          </a>
+          <a href="https://linkedin.com/in/marceloriveros" target="_blank" rel="noopener noreferrer" class="btn-ghost">LinkedIn</a>
         </div>
       </div>
     </section>
