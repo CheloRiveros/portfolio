@@ -8,6 +8,16 @@ summary: "Created an agentic workflow of 7 Claude Code skills plus CI that cover
 impact: "Used by 2 teams: a new flow that took weeks now reaches a draft pull request in hours, and every flow is checked against its Figma design and acceptance criteria."
 featured: true
 order: 45
+glance:
+  problem: "Building a new SDK flow touched every layer, and most of the weeks went into handoffs: re-reading the same ticket and re-checking the same design."
+  constraints: "Generated code goes to production apps, people must stay in charge of business logic, and results have to be checked against Figma and the acceptance criteria."
+  decision: "Seven narrow skills in five stages, each with one input and one output artifact, with checks at every stage and a person reviewing the final PR."
+  result: "Used by 2 teams: a new flow that took weeks now reaches a draft pull request in hours."
+differently:
+  - title: "Turn every hard rule into a check on day one"
+    body: "Early on, the rules lived in prompts and standards files. In one quality test, all three generated backends broke the same three rules those files stated clearly. The fix was a plain script, no model involved, running as a CI check, and I kept repeating that move. Now any rule that matters becomes a deterministic check from the start, and the prompt only explains it."
+  - title: "Measure cost in CI before setting budgets"
+    body: "I set budget caps from local trials, and CI turned out far more expensive: one step cost about three times more there, mostly from re-reading a growing context. Per-turn logging came only after that. I'd log tokens and turns per run in CI first, and set caps from real numbers."
 ---
 
 ## The Problem

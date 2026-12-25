@@ -11,17 +11,17 @@ There were two separate performance problems, and they were compounding each oth
 
 ## Problem 1: The Lambda Authorizer Was Calling a Microservice
 
-AWS API Gateway sits in front of all MACHBANK SDK endpoints. Before forwarding any request, it invokes a Lambda authorizer (`mach-maas-authorizer-lambda`) to validate the JWT and decide allow/deny.
+AWS API Gateway sits in front of all MACHBANK SDK endpoints. Before forwarding any request, it invokes a Lambda authorizer to validate the JWT and decide allow/deny.
 
-The old authorizer didn't validate the JWT itself. It made an HTTP call to `mach-auth-service` — a separate Node.js microservice — and waited for the response.
+The old authorizer didn't validate the JWT itself. It made an HTTP call to a session service, a separate Node.js microservice, and waited for the response.
 
 This means every single SDK request followed this path:
 
 ```
-Client → API Gateway → Lambda (invoked) → HTTP → mach-auth-service → HTTP response → Lambda → API Gateway → BFF service
+Client → API Gateway → Lambda (invoked) → HTTP → session service → HTTP response → Lambda → API Gateway → BFF service
 ```
 
-The microservice hop added latency on every request. More importantly, it coupled the authorizer's availability to `mach-auth-service`'s availability. A slow deploy, a transient error, a cold Lambda warming up — any of it manifested as latency across the entire SDK platform simultaneously.
+The microservice hop added latency on every request. More importantly, it coupled the authorizer's availability to the session service's availability. A slow deploy, a transient error, a cold Lambda warming up — any of it manifested as latency across the entire SDK platform simultaneously.
 
 **The fix was to move the validation into the Lambda itself.**
 
@@ -56,12 +56,12 @@ We also upgraded the Lambda runtime to Node.js 22 and extended the context objec
 
 ## Problem 2: The Session Service Had Six Phases and Eight Database Calls
 
-Behind the authorizer, `mach-auth-service` managed sessions via a full OAuth 2.0 PKCE flow backed by MongoDB.
+Behind the authorizer, a session service managed sessions via a full OAuth 2.0 PKCE flow backed by MongoDB.
 
 The flow supported two channel types:
 
-- **Ally channels** (MACH): full PKCE — the authorization code phase stores a `codeChallenge` + `codeChallengeMethod` in MongoDB; the token exchange phase validates the client's `codeVerifier` against the stored challenge via SHA256. Also requires resolving `machId` from `documentNumber` via the Account Service.
-- **Partner channels** (BCI, SSFFQR): PKCE optional, `machId` optional. Simpler bootstrap path.
+- **Ally channels** (MACH): full PKCE — the authorization code phase stores a `codeChallenge` + `codeChallengeMethod` in MongoDB; the token exchange phase validates the client's `codeVerifier` against the stored challenge via SHA256. Also requires resolving `walletId` from `documentNumber` via the Account Service.
+- **Partner channels** (BCI, third parties): PKCE optional, `walletId` optional. Simpler bootstrap path.
 
 Six phases per session:
 
@@ -75,9 +75,9 @@ Six phases per session:
 Every phase touched MongoDB. Tracing the token refresh path — the one that runs on every SDK API call requiring a new access token — revealed this sequence:
 
 ```
-1. Feature flag check (Eolian network call)          ~50ms
+1. Feature flag check (network call)          ~50ms
 2. DB lookup: find refresh token by jti              ~30ms
-3. Account Service: resolve machId from documentNumber  ~80ms
+3. Account Service: resolve walletId from documentNumber  ~80ms
 4. DB writes (new access + refresh tokens)           ~60ms
 5. DB updateMany: invalidate previous sessions       ~50–200ms
 ```
@@ -104,7 +104,7 @@ The new design moved all session state into the token itself:
   deviceOs: 'ios',
   channelCode: 'bci-1653495634000',
   documentNumber: '12345678',
-  machId: 'mach-uuid-456',   // optional, ally channels only
+  walletId: 'uuid-456',   // optional, ally channels only
   sessionId: 'session-uuid-789'  // unique per session start
 }
 ```
@@ -120,7 +120,7 @@ const decoded = jwt.verify(token, secrets.sdkSecret)
 
 ## Replacing the Six-Phase OAuth Flow
 
-The new service (`mach-sdk-partner-auth-service`) reduces the six-phase OAuth flow to two token types with a single handoff.
+The new partner auth service reduces the six-phase OAuth flow to two token types with a single handoff.
 
 **B2B tokens** (2-minute TTL) — channel partners each hold a channel-specific secret. When a user needs to authenticate, the partner backend generates a short-lived JWT and passes it to the mobile client. The client exchanges it at `/auth/session`. The token is never stored anywhere.
 
@@ -146,7 +146,7 @@ if (decoded.scopes) throw UnauthorizedError('Deprecated auth flow')
 if (!decoded.sessionId) throw UnauthorizedError('Not a session token')
 ```
 
-This is the only point where a network call happens (Account Service call to resolve `machId` for ally channels). Every subsequent request validates purely cryptographically.
+This is the only point where a network call happens (Account Service call to resolve `walletId` for ally channels). Every subsequent request validates purely cryptographically.
 
 ## The Two-Secret Strategy
 
@@ -195,7 +195,7 @@ This lets you deploy the new `SDK_REFRESH_SECRET` while old tokens (signed with 
 
 **Lambda authorizer — before:**
 ```
-Invoke Lambda → HTTP → mach-auth-service → validation → HTTP response
+Invoke Lambda → HTTP → session service → validation → HTTP response
 Total added latency: ~80–150ms per request (plus coupling risk)
 ```
 
@@ -207,7 +207,7 @@ Total: ~1ms
 
 **Channel session service — before:**
 ```
-Feature flag check (Eolian):    ~50ms
+Feature flag check:    ~50ms
 DB refresh token lookup:        ~30ms
 Account Service call:           ~80ms
 DB writes (access + refresh):   ~60ms

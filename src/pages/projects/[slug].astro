@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
+import Diagram from '@/components/Diagram.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -11,7 +12,8 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await project.render();
-const { title, role, company, timeline, stack, summary, impact, relatedPost } = project.data;
+const { title, role, company, timeline, stack, summary, impact, relatedPost, glance, differently } = project.data;
+const glanceRows = glance ? [['Problem', glance.problem], ['Constraints', glance.constraints], ['Decision', glance.decision], ['Result', glance.result]] : [];
 ---
 
 <BaseLayout title={`${title} — Marcelo Riveros`} description={summary}>
@@ -46,9 +48,42 @@ const { title, role, company, timeline, stack, summary, impact, relatedPost } = 
         </p>
       )}
 
+      {glance && (
+        <section aria-labelledby="glance-h" class="mb-14">
+          <h2 id="glance-h" class="font-mono text-[11px] text-amber-dim tracking-[0.12em] uppercase mb-4">At a glance</h2>
+          <dl class="grid sm:grid-cols-2 border-t border-l border-ink-700" data-reveal="stack">
+            {glanceRows.map(([k, v]) => (
+              <div class="border-b border-r border-ink-700 px-5 py-4">
+                <dt class={`font-mono text-[11px] tracking-[0.12em] uppercase mb-2 ${k === 'Result' ? 'text-amber' : 'text-bone-faint'}`}>{k}</dt>
+                <dd class="text-[15px] leading-relaxed text-bone-dim">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <Diagram slug={project.slug} />
+
       <article class="article">
         <Content />
       </article>
+
+      {differently && (
+        <section aria-labelledby="diff-h" class="mt-20 pt-12 border-t border-ink-700">
+          <h2 id="diff-h" class="font-display font-bold text-3xl text-bone tracking-tight">What I'd do differently</h2>
+          <ol class="mt-8 space-y-8">
+            {differently.map((d, i) => (
+              <li class="grid grid-cols-[2.5rem_1fr] gap-x-2" data-reveal="soft" style={`--d:${i * 120}ms`}>
+                <span class="font-mono text-[13px] text-amber pt-1 tabular-nums">0{i + 1}</span>
+                <div>
+                  <h3 class="font-semibold text-lg text-bone">{d.title}</h3>
+                  <p class="mt-2 text-[17px] leading-relaxed text-bone-dim max-w-[68ch]">{d.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </div>
   </main>
   <Footer />

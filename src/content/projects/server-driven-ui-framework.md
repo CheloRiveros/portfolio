@@ -9,6 +9,16 @@ impact: "Reduced SDK feature time-to-market by 1+ month. Won MACHBANK's EPIC Pro
 featured: true
 order: 40
 relatedPost: "sdui-architecture"
+glance:
+  problem: "Any UI change in the SDK needed an iOS, Android and web release, so even small product experiments took 4–6 weeks to reach users."
+  constraints: "Old app versions stay installed for months, five banking apps embed the SDK, and a bad response must never crash a payment screen."
+  decision: "The server describes the whole screen and clients render it. In 2026, one TypeScript contract generates every platform's types."
+  result: "1+ month faster time-to-market and the EPIC Project Award; in 2026, 19 platform releases in three months and a 93% smaller generated contract."
+differently:
+  - title: "Treat every rename on the wire as a breaking change"
+    body: "A field rename shipped as a refactor, and my first migration onto the new kit was merged and reverted the same day because older Android builds crashed on it. My first impact check also missed one iOS component. Now I check any wire change against the app versions people actually have installed, and treat a rename as a major version, not a cleanup."
+  - title: "Don't build versioning before there's a second version"
+    body: "I added min/max protocol headers early, expecting many versions to coexist. In practice every service only ever declared one version, and the platform later got its own contract versioning, so I removed the headers in the next major release. I'd now add a versioning mechanism only when a second version actually exists."
 ---
 
 ## The Problem
@@ -132,7 +142,7 @@ The type system ensures handlers declare which protocol versions they support (`
 
 **Automatic common fields**
 
-Every endpoint automatically inherits `documentNumber` (Chilean RUT), `channelCode`, `machId`, and `platform` in its query schema. Consumer services don't redeclare them — the SDK merges them, with consumer-defined properties taking precedence on conflict.
+Every endpoint automatically inherits `documentNumber` (Chilean RUT), `channelCode`, `walletId`, and `platform` in its query schema. Consumer services don't redeclare them — the SDK merges them, with consumer-defined properties taking precedence on conflict.
 
 ---
 

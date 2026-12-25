@@ -20,10 +20,10 @@ These weren't hard problems. They were just slow, repetitive, and easy to get wr
 
 ## What I Built
 
-I created `mach-cli` (`@soymach/mach-cli`) — a TypeScript CLI with a **Flow-based architecture** where each command group is an isolated module. I started with the commands that hurt the most:
+I created an internal TypeScript CLI with a **Flow-based architecture** where each command group is an isolated module. I started with the commands that hurt the most:
 
 **Production release management**
-- `mach get-prod-message` — automatically generates a formatted Slack message for the `#mach-a-produccion` channel. It queries ECS for task definition versions, hits the GitHub API to list merged PRs per service between release tags, and outputs a ready-to-paste release summary. What took minutes became a single command.
+- `get-prod-message` — automatically generates a formatted Slack message for the team's release channel. It queries ECS for task definition versions, hits the GitHub API to list merged PRs per service between release tags, and outputs a ready-to-paste release summary. What took minutes became a single command.
 - `mach get-env-variables` — fetches environment variables directly from the Terraform service configuration repo, compares them against the local `.env` file, and patches only the differences.
 
 **AWS operations**
@@ -33,7 +33,7 @@ I created `mach-cli` (`@soymach/mach-cli`) — a TypeScript CLI with a **Flow-ba
 
 **GitHub**
 - `github get-prs-merged-last-deploy` — finds the last production deploy workflow run and lists every PR merged after it, with authors and links.
-- `github set-token` — stores a GitHub token to `~/.mach-cli/config` so it never needs to be passed again.
+- `github set-token` — stores a GitHub token to a local config file so it never needs to be passed again.
 
 **AWS SSO**
 - `iam sso-login` — handles the full SSO device authorization flow and writes temporary credentials to `~/.aws/credentials`, removing the need to use the AWS CLI or browser console for credential rotation.

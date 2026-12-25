@@ -9,6 +9,16 @@ impact: "15x DAU growth: 20K → 300K daily active users. Average transaction ti
 featured: true
 order: 30
 relatedPost: "state-machine-payments"
+glance:
+  problem: "Let people pay at physical stores with a phone and a QR code, for two very different audiences: MACH users and partner banking apps."
+  constraints: "Several acquirers with different protocols, money that must never be lost mid-flow, and new acquirers and channels arriving over time."
+  decision: "Two BFFs over one payments core, acquirers behind a single interface, and every transaction governed by an explicit state machine."
+  result: "From 20K to 300K daily active users, with an average transaction time of 10 seconds."
+differently:
+  - title: "One shared payment layer behind both apps"
+    body: "The consumer and business BFFs started from the same shape and drifted apart: most files share a path but not their contents, and I ended up shipping the same fix to both on the same day. Today I'd put the shared payment logic in one package both depend on, and keep only the channel-specific parts in each BFF."
+  - title: "Retire old API versions on a schedule"
+    body: "Versioned endpoints let old app releases keep working, which was the right call. But we kept almost every version alive, so a fix had to be patched into several of them, and workarounds started depending on the client's SDK version. I'd set a support window per version from day one and remove versions once their traffic falls off."
 ---
 
 ## The Problem
@@ -21,25 +31,25 @@ A single monolithic service would have made every extension a surgery. The archi
 
 The platform is split into three services with distinct responsibilities.
 
-**`mach-eco-p2m-service`** — the consumer BFF. Handles the mobile payment experience end-to-end: QR scanning, card enrollment, payment creation, authorization, execution, and receipts for MACH ecosystem users.
+**Consumer BFF.** Handles the mobile payment experience end-to-end: QR scanning, card enrollment, payment creation, authorization, execution, and receipts for MACH ecosystem users.
 
-**`mach-business-sdk-service`** — the business BFF. Serves SDK channel partners (BCI, MACH wallet) behind a single payment API.
+**Business BFF.** Serves SDK channel partners (BCI, MACH wallet) behind a single payment API.
 
-**`mach-p2m-service`** — the core. Owns transaction persistence, state machine enforcement, and all acquirer integrations.
+**Payments core.** Owns transaction persistence, state machine enforcement, and all acquirer integrations.
 
 Both BFFs expose the same payment contract to clients — create, authorize, execute, receipt — and return the same shape of data. What's different is **where that data comes from**.
 
 | | eco-p2m (consumer) | business-sdk (business) |
 |---|---|---|
-| **Transaction source** | `mach-p2m-service` (Transbank / MultiPay acquirers) | `business-payments` service |
+| **Transaction source** | Payments core (Transbank / MultiPay acquirers) | `business-payments` service |
 | **Payment methods** | MongoDB (enrolled cards) + Spreedly tokenization | Deposit accounts service (MACH) or BCI Banking API (BCI) |
-| **Authorization** | SDK auth service (2FA) + ARIC fraud engine | Challenge token (BCI) or authorization service (MACH) |
+| **Authorization** | SDK auth service (2FA) + fraud engine | Challenge token (BCI) or authorization service (MACH) |
 
 This is why two BFFs exist rather than one. It's not an organizational split — it's that the data sources are fundamentally different on each side. Consumer payments use cards stored and tokenized via Spreedly, managed in the p2m database. Business payments draw from bank accounts fetched live from deposit services or BCI's banking API. Merging both into one BFF would mean every request carrying conditionals for which data source to use, at every layer. Separating them means each BFF can be straightforward about where its data lives.
 
 ## Acquirer Strategy Pattern
 
-`mach-p2m-service` supports multiple payment acquirers behind a common interface:
+The payments core supports multiple payment acquirers behind a common interface:
 
 ```typescript
 interface IAcquirer {
@@ -76,7 +86,7 @@ A factory selects the orchestrator based on the channel code. Payment creation, 
 
 ## XState Transaction State Machine
 
-Every payment transaction in `mach-p2m-service` is governed by a formal XState state machine:
+Every payment transaction in the payments core is governed by a formal XState state machine:
 
 ```
 REGISTERED
@@ -124,8 +134,8 @@ const availableActions = {
 
 **Unified request wrapper** — `expressAction<T, R>()` wraps every route handler, applying Joi validation, standardized error mapping, structured logging, and event publishing in one place. Business logic functions are pure: input in, output out.
 
-**Event publishing** — every terminal state change publishes a fire-and-forget event to `mach-maas-events-service`. Downstream systems (analytics, notifications, settlement) consume these asynchronously. Failures are logged but never block the payment response.
+**Event publishing** — every terminal state change publishes a fire-and-forget event to the platform events service. Downstream systems (analytics, notifications, settlement) consume these asynchronously. Failures are logged but never block the payment response.
 
 **Certificate management** — Transbank V2.0.17 requires mutual TLS with signed requests. On startup, the service fetches the certificate from S3 and registers it in the crypto layer. Request signing and response decryption happen transparently inside the acquirer implementation.
 
-**Fraud prevention** — ARIC fraud engine integration runs at authorization time for consumer payments. Device fraud checks run at execution time for business payments. Both are injected at the orchestration layer and are invisible to the acquirer implementations.
+**Fraud prevention** — Fraud engine integration runs at authorization time for consumer payments. Device fraud checks run at execution time for business payments. Both are injected at the orchestration layer and are invisible to the acquirer implementations.

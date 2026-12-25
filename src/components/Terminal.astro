@@ -16,6 +16,14 @@ const posts = (await getCollection('blog'))
   .map(p => ({ slug: p.slug, title: p.data.title }));
 
 const projectSlugs = (await getCollection('projects')).map(p => p.slug);
+const stack = {
+  languages: 'TypeScript, JavaScript, Java, Kotlin, Swift, Python, Ruby',
+  backend: 'Node.js, Fastify, Zod, Spring Boot, Ruby on Rails',
+  frontend: 'React, React Native',
+  cloud: 'AWS (ECS, Lambda, S3, SQS, SNS), Azure, Kubernetes, Terraform, Docker',
+  data: 'PostgreSQL, MongoDB, DynamoDB, Redis, Kafka',
+  observability: 'OpenTelemetry',
+};
 const prompt = 'marcelo@santiago:~$';
 ---
 
@@ -77,7 +85,7 @@ const prompt = 'marcelo@santiago:~$';
   </div>
 </section>
 
-<script is:inline define:vars={{ systems, posts, projectSlugs }}>
+<script is:inline define:vars={{ systems, posts, projectSlugs, stack }}>
 (() => {
   const term = document.getElementById('term');
   const out = document.getElementById('out');
@@ -111,10 +119,11 @@ const prompt = 'marcelo@santiago:~$';
   addEventListener('keydown', skip, { once: true });
   addEventListener('wheel', skip, { once: true, passive: true });
   addEventListener('touchstart', skip, { once: true, passive: true });
-  if (!rm && !sessionStorage.getItem('booted') && !new URLSearchParams(location.search).has('skip')) boot();
+  const deep = decodeURIComponent(location.hash).match(/^#run\/(.+)$/);
+  if (!rm && !deep && !sessionStorage.getItem('booted') && !new URLSearchParams(location.search).has('skip')) boot();
 
   /* ---------- commands ---------- */
-  const commands = ['help', 'whoami', 'ls systems', 'ls projects', 'open ', 'resume', 'writing', 'contact', 'clear'];
+  const commands = ['help', 'whoami', 'ls systems', 'ls projects', 'open ', 'cat stack', 'history', 'uptime', 'man marcelo', 'resume', 'writing', 'contact', 'clear'];
   const slugs = [...new Set([...systems.map(s => s.slug), ...projectSlugs])];
   function print(html, cls = '') { const d = document.createElement('div'); d.className = 'ln ' + cls; d.innerHTML = html; out.appendChild(d); age(); cli.scrollIntoView({ block: 'nearest' }); return d; }
   function age() { const lines = [...out.children]; lines.forEach((l, i) => l.classList.toggle('ghost', i < lines.length - 8)); }
@@ -125,7 +134,7 @@ const prompt = 'marcelo@santiago:~$';
     const lc = c.toLowerCase();
     print(`<span class="ps">marcelo@santiago:~$</span> ${esc(c)}`, 'echo');
     if (!lc) return;
-    if (lc === 'help') print('commands: <b>whoami</b> · <b>ls systems</b> · <b>open &lt;system&gt;</b> · <b>resume</b> · <b>writing</b> · <b>contact</b> · <b>clear</b><br><span class="dim">tab completes · ↑ ↓ history</span>');
+    if (lc === 'help') print('commands: <b>whoami</b> · <b>ls systems</b> · <b>open &lt;system&gt;</b> · <b>cat stack</b> · <b>history</b> · <b>uptime</b> · <b>man marcelo</b> · <b>resume</b> · <b>writing</b> · <b>contact</b> · <b>clear</b><br><span class="dim">tab completes · ↑ ↓ history · share a command: cheloriveros.com/#run/man-marcelo</span>');
     else if (lc === 'whoami') print('Marcelo Riveros · Senior Software Engineer · Santiago de Chile<br><span class="dim">payments, developer platforms &amp; AI agent workflows at MACH and BCI</span>');
     else if (lc === 'ls' || lc === 'ls systems' || lc === 'systems') print(systems.map(s => `<span class="hot">${esc(s.metric)}</span> &nbsp;<a href="${s.href}">${s.slug}/</a>`).join('<br>'));
     else if (lc === 'ls projects' || lc === 'projects') { print('→ /projects'); go('/projects'); }
@@ -139,6 +148,16 @@ const prompt = 'marcelo@santiago:~$';
     else if (lc === 'resume' || lc === 'open resume' || lc === 'cat resume.pdf') { print('opening resume.pdf …', 'hot'); window.__burst(); window.open('/resume.pdf', '_blank', 'noopener'); }
     else if (lc === 'writing' || lc === 'blog' || lc === 'ls writing') print(posts.map(p => `<a href="/blog/${p.slug}">${esc(p.title)}</a>`).join('<br>'));
     else if (lc === 'contact') print('<a href="https://github.com/CheloRiveros" target="_blank" rel="noopener">github.com/CheloRiveros</a><br><a href="https://linkedin.com/in/marceloriveros" target="_blank" rel="noopener">linkedin.com/in/marceloriveros</a><br><a href="mailto:marceloriverosmoya@gmail.com">marceloriverosmoya@gmail.com</a>');
+    else if (lc === 'cat stack' || lc === 'stack') print(Object.entries(stack).map(([k, v]) => `<span class="hot">${k.padEnd(14, ' ').replace(/ /g, '&nbsp;')}</span>${esc(v)}`).join('<br>'));
+    else if (lc === 'history' || lc === 'git log') print([
+      ['2023-05 → now', 'Senior Software Engineer', 'MACH · BCI', 'payments & SDK teams'],
+      ['2021-12 → 2023-05', 'Software Engineer II', 'MACH', 'QR payments from zero'],
+      ['2020-11 → 2021-12', 'Senior Software Engineer', 'ResIT', ''],
+      ['2018-01 → 2020-11', 'Software Developer', 'ResIT', ''],
+      ['2017 → 2021', 'B.Sc. Computer Science', 'Pontifical Catholic University of Chile', ''],
+    ].map(([d, r, c, n]) => `<span class="dim">${d.padEnd(19, ' ').replace(/ /g, '&nbsp;')}</span><b>${esc(r)}</b> · ${esc(c)}${n ? ` <span class="dim">· ${esc(n)}</span>` : ''}`).join('<br>'));
+    else if (lc === 'uptime') { const y = ((Date.now() - Date.UTC(2018, 0, 1)) / 31557600000); print(`up ${Math.floor(y)} years, ${Math.floor((y % 1) * 365)} days in production · load average: payments, platforms, ai`); }
+    else if (lc === 'man marcelo' || lc === 'man') print(`<b>MARCELO(1)</b> <span class="dim">· Senior Engineer Manual</span><br><br><b>NAME</b><br>&nbsp;&nbsp;marcelo, senior software engineer for payments, developer platforms and AI agent workflows<br><br><b>SYNOPSIS</b><br>&nbsp;&nbsp;marcelo [--payments] [--platform] [--ai] &lt;problem&gt;<br><br><b>DESCRIPTION</b><br>&nbsp;&nbsp;Builds systems that move money and ship UI without app releases. 8+ years in production at MACH and BCI.<br><br><b>OPTIONS</b><br>&nbsp;&nbsp;<span class="hot">--payments</span>&nbsp;&nbsp;QR payments from zero to 300K daily users; settlement and reconciliation<br>&nbsp;&nbsp;<span class="hot">--platform</span>&nbsp;&nbsp;Server-Driven UI used by 5+ banking apps; auth from 3–4s to &lt;100ms<br>&nbsp;&nbsp;<span class="hot">--ai</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;agent workflow: Jira + Figma to a tested draft PR in hours<br><br><b>SEE ALSO</b><br>&nbsp;&nbsp;<a href="/resume.pdf" target="_blank" rel="noopener">resume.pdf</a>, <a href="/projects">projects(1)</a>, <a href="/blog">writing(1)</a>`);
     else if (lc === 'clear') { out.innerHTML = ''; }
     else print(`command not found: ${esc(c)} <span class="dim">· try help</span>`);
   }
@@ -161,6 +180,9 @@ const prompt = 'marcelo@santiago:~$';
       else if (m.length > 1) print(m.map(esc).join(' &nbsp; '), 'dim');
     }
   });
+  const fromHash = h => /^(open|cd)-/.test(h) ? h.replace(/^(open|cd)-/, 'open ') : h.replace(/-/g, ' ');
+  if (deep) { const c = fromHash(deep[1]); setTimeout(() => { run(c); cli.scrollIntoView({ block: 'center' }); cli.focus({ preventScroll: true }); }, 60); }
+  addEventListener('hashchange', () => { const m = decodeURIComponent(location.hash).match(/^#run\/(.+)$/); if (m) run(fromHash(m[1])); });
   term.addEventListener('click', e => { if (!e.target.closest('a,button') && !getSelection().toString()) cli.focus({ preventScroll: true }); });
 })();
 </script>

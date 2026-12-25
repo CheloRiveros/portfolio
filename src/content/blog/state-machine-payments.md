@@ -24,7 +24,7 @@ State machines make that question trivially answerable. A record is always in ex
 
 ## Pattern 1: XState in a Real-Time Payment Service
 
-In `mach-p2m-service`, every QR payment transaction is governed by a formal state machine defined with XState:
+In the QR payments core, every QR payment transaction is governed by a formal state machine defined with XState:
 
 ```
 REGISTERED
@@ -56,7 +56,7 @@ Both payment transactions and payment cards maintain an immutable status history
 
 ## Pattern 2: Manual State Machine in a Settlement Service
 
-The compensation flow in `mach-prefunded-payments-service` uses a different implementation — no XState, just a MongoDB field and explicit validation in each handler — but the same conceptual model:
+The compensation flow in the prefunded payments service uses a different implementation — no XState, just a MongoDB field and explicit validation in each handler — but the same conceptual model:
 
 ```
 CREATED → INTERNAL_TRANSFERED → AMOUNT_RECEIVED → INTERNAL_RETRIEVED → COMPLETED

@@ -13,6 +13,13 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     order: z.number().default(99),
     relatedPost: z.string().optional(),
+    glance: z.object({
+      problem: z.string(),
+      constraints: z.string(),
+      decision: z.string(),
+      result: z.string(),
+    }).optional(),
+    differently: z.array(z.object({ title: z.string(), body: z.string() })).optional(),
   }),
 });
 

@@ -1,0 +1,170 @@
+---
+/* Architecture diagrams for case studies, drawn as amber hairline schematics.
+   Each diagram is data: boxes (n) and connections (e); paths are routed here. */
+interface Props { slug: string }
+type N = { id: string; x: number; y: number; w: number; h?: number; t: string; s?: string; hot?: boolean; ghost?: boolean };
+type E = { a: string; b: string; label?: string; dashed?: boolean };
+type D = { title: string; caption: string; h: number; n: N[]; e: E[]; notes?: { x: number; y: number; t: string; hot?: boolean }[] };
+
+const diagrams: Record<string, D> = {
+  'qr-payment-platform': {
+    title: 'QR payment platform: two BFFs, one payments core, acquirers behind one interface',
+    caption: 'Consumer and partner traffic enter through separate BFFs because their data sources differ. Acquirers plug in behind a single interface, so adding one means implementing it, nothing else.',
+    h: 520,
+    n: [
+      { id: 'capp', x: 40, y: 16, w: 280, t: 'Consumer app', s: 'scan · enroll card · pay' },
+      { id: 'papp', x: 480, y: 16, w: 280, t: 'Partner banking apps', s: 'embedded SDK' },
+      { id: 'cbff', x: 40, y: 128, w: 280, t: 'Consumer BFF', s: 'create · authorize · pay' },
+      { id: 'bbff', x: 480, y: 128, w: 280, t: 'Business BFF', s: 'channel orchestrator: MACH / BCI' },
+      { id: 'vault', x: 40, y: 240, w: 130, t: 'Card vault', s: 'tokenized' },
+      { id: 'core', x: 190, y: 240, w: 230, t: 'Payments core', s: 'transaction state machine', hot: true },
+      { id: 'acc', x: 480, y: 240, w: 130, t: 'Accounts', s: 'MACH · BCI' },
+      { id: 'bpay', x: 630, y: 240, w: 130, t: 'Business', s: 'payments' },
+      { id: 'iface', x: 190, y: 352, w: 230, t: 'Acquirer interface', s: 'factory picks at runtime' },
+      { id: 'tb2', x: 40, y: 452, w: 160, t: 'Transbank v2', s: 'EMV QR' },
+      { id: 'tb1', x: 220, y: 452, w: 170, t: 'Transbank v1', s: 'legacy' },
+      { id: 'mp', x: 410, y: 452, w: 150, t: 'MultiPay' },
+      { id: 'next', x: 580, y: 452, w: 180, t: 'next acquirer', s: 'same interface', ghost: true },
+    ],
+    e: [
+      { a: 'capp', b: 'cbff' }, { a: 'papp', b: 'bbff' },
+      { a: 'cbff', b: 'vault' }, { a: 'cbff', b: 'core' },
+      { a: 'bbff', b: 'acc' }, { a: 'bbff', b: 'bpay' },
+      { a: 'core', b: 'iface' },
+      { a: 'iface', b: 'tb2' }, { a: 'iface', b: 'tb1' }, { a: 'iface', b: 'mp' }, { a: 'iface', b: 'next', dashed: true },
+    ],
+  },
+  'partner-auth-service': {
+    title: 'SDK authentication before and after the redesign',
+    caption: 'Before: every request waited on a network call to a session service that touched the database several times. After: the authorizer verifies a signed JWT in-process with a cached secret, and the database leaves the hot path.',
+    h: 430,
+    n: [
+      { id: 'c1', x: 20, y: 54, w: 340, t: 'SDK client' },
+      { id: 'g1', x: 20, y: 140, w: 340, t: 'API Gateway' },
+      { id: 'l1', x: 20, y: 226, w: 340, t: 'Lambda authorizer', s: 'delegates every check' },
+      { id: 's1', x: 20, y: 312, w: 340, t: 'Session service', s: 'OAuth + PKCE state' },
+      { id: 'db', x: 20, y: 384, w: 100, h: 40, t: 'MongoDB' },
+      { id: 'ff', x: 132, y: 384, w: 104, h: 40, t: 'Flags' },
+      { id: 'as', x: 248, y: 384, w: 112, h: 40, t: 'Accounts' },
+      { id: 'c2', x: 440, y: 54, w: 340, t: 'SDK client' },
+      { id: 'g2', x: 440, y: 140, w: 340, t: 'API Gateway' },
+      { id: 'l2', x: 440, y: 226, w: 340, t: 'Lambda authorizer', s: 'verifies JWT in-process · cached secret', hot: true },
+      { id: 'svc', x: 440, y: 312, w: 340, t: 'Payment services', s: 'claims already in the token' },
+    ],
+    e: [
+      { a: 'c1', b: 'g1' }, { a: 'g1', b: 'l1' }, { a: 'l1', b: 's1', label: 'HTTP call per request' },
+      { a: 'c2', b: 'g2' }, { a: 'g2', b: 'l2' }, { a: 'l2', b: 'svc' },
+    ],
+    notes: [
+      { x: 20, y: 30, t: 'BEFORE · 3–4s' },
+      { x: 440, y: 30, t: 'AFTER · <100ms', hot: true },
+      { x: 440, y: 402, t: 'no database on the hot path' },
+    ],
+  },
+  'server-driven-ui-framework': {
+    title: 'Server-Driven UI platform: one contract, generated types, one kit per platform',
+    caption: 'One TypeScript contract generates JSON Schema, Kotlin and Swift. Every kit is built from it, and all client kits run the same scenarios, so a backend can ship a new screen without an app release.',
+    h: 430,
+    n: [
+      { id: 'ct', x: 250, y: 16, w: 300, t: 'One TypeScript contract', s: 'components · actions · a11y', hot: true },
+      { id: 'js', x: 40, y: 128, w: 200, t: 'JSON Schema' },
+      { id: 'kt', x: 300, y: 128, w: 200, t: 'Kotlin' },
+      { id: 'sw', x: 560, y: 128, w: 200, t: 'Swift' },
+      { id: 'sk', x: 0, y: 240, w: 190, t: 'Server kit', s: 'payment BFFs' },
+      { id: 'wk', x: 205, y: 240, w: 190, t: 'Web kits', s: 'React · Angular' },
+      { id: 'ak', x: 410, y: 240, w: 185, t: 'Android kit', s: 'Compose' },
+      { id: 'ik', x: 610, y: 240, w: 190, t: 'iOS kit', s: 'SwiftUI' },
+      { id: 'yaml', x: 205, y: 352, w: 595, t: 'Same YAML scenarios on every client kit', s: 'parity checked before anything ships' },
+    ],
+    e: [
+      { a: 'ct', b: 'js' }, { a: 'ct', b: 'kt' }, { a: 'ct', b: 'sw' },
+      { a: 'js', b: 'sk' }, { a: 'js', b: 'wk' }, { a: 'kt', b: 'ak' }, { a: 'sw', b: 'ik' },
+      { a: 'wk', b: 'yaml' }, { a: 'ak', b: 'yaml' }, { a: 'ik', b: 'yaml' },
+    ],
+  },
+  'ai-agent-workflow': {
+    title: 'AI agent workflow: five stages from ticket to reviewed pull request',
+    caption: 'Each stage is a narrow skill with one input and one output artifact. Checks run at every stage, and a person reviews the result as a pull request.',
+    h: 290,
+    n: [
+      { id: 'in', x: 0, y: 30, w: 150, t: 'Jira + Figma', s: 'ticket · design' },
+      { id: 'r', x: 190, y: 30, w: 170, t: '1 Readiness', s: 'gaps → questions' },
+      { id: 'ui', x: 400, y: 30, w: 190, t: '2 UI components', s: 'Compose · SwiftUI' },
+      { id: 'cr', x: 630, y: 30, w: 170, t: '3 Contract', s: '+ renderers' },
+      { id: 'be', x: 630, y: 170, w: 170, t: '4 Backend', s: 'draft PR + tests' },
+      { id: 'qa', x: 400, y: 170, w: 190, t: '5 Simulator QA', s: 'Android · iOS in CI', hot: true },
+      { id: 'pr', x: 190, y: 170, w: 170, t: 'PR + evidence', s: 'vs Figma + criteria' },
+      { id: 'rv', x: 0, y: 170, w: 150, t: 'Human review', s: 'people own logic' },
+    ],
+    e: [
+      { a: 'in', b: 'r' }, { a: 'r', b: 'ui' }, { a: 'ui', b: 'cr' }, { a: 'cr', b: 'be' },
+      { a: 'be', b: 'qa' }, { a: 'qa', b: 'pr' }, { a: 'pr', b: 'rv' },
+    ],
+    notes: [{ x: 0, y: 270, t: 'weeks → a draft pull request in hours', hot: true }],
+  },
+};
+
+const d = diagrams[Astro.props.slug];
+const H = 56;
+const byId = (id: string) => d.n.find(n => n.id === id)!;
+const cut = (n: N) => { const h = n.h ?? H, c = 8; return `M${n.x + c},${n.y} H${n.x + n.w} V${n.y + h - c} L${n.x + n.w - c},${n.y + h} H${n.x} V${n.y + c} Z`; };
+function route(e: E) {
+  const A = byId(e.a), B = byId(e.b), ah = A.h ?? H, bh = B.h ?? H;
+  const acx = A.x + A.w / 2, bcx = B.x + B.w / 2;
+  if (B.y >= A.y + ah) { const sy = A.y + ah, ey = B.y - 2, my = (sy + ey) / 2; return { p: `M${acx},${sy} V${my} H${bcx} V${ey}`, lx: Math.max(acx, bcx) + 10, ly: my + 4 }; }
+  const acy = A.y + ah / 2, bcy = B.y + bh / 2;
+  if (B.x >= A.x + A.w) { const sx = A.x + A.w, ex = B.x - 2, mx = (sx + ex) / 2; return { p: `M${sx},${acy} H${mx} V${bcy} H${ex}`, lx: mx, ly: acy - 8 }; }
+  const sx = A.x, ex = B.x + B.w + 2, mx = (sx + ex) / 2; return { p: `M${sx},${acy} H${mx} V${bcy} H${ex}`, lx: mx, ly: acy - 8 };
+}
+const id = `dg-${Astro.props.slug}`;
+---
+
+{d && (
+  <figure class="diagram my-14" aria-labelledby={`${id}-cap`}>
+    <div class="scroll">
+      <svg viewBox={`-4 0 812 ${d.h}`} role="img" aria-label={d.title} class="w-full min-w-[640px] h-auto">
+        <defs>
+          <marker id={`${id}-arrow`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L8,4 L0,8 z" fill="#b07a33" />
+          </marker>
+        </defs>
+        {d.e.map(e => { const r = route(e); return (
+          <g>
+            <path d={r.p} fill="none" stroke="#4a3518" stroke-width="1.2" stroke-dasharray={e.dashed ? '4 4' : undefined} marker-end={`url(#${id}-arrow)`} />
+            {!e.dashed && <path class="flow" d={r.p} fill="none" stroke="#ffae3b" stroke-width="1.4" />}
+            {e.label && <text x={r.lx} y={r.ly} class="lbl">{e.label}</text>}
+          </g>
+        ); })}
+        {d.n.map(n => (
+          <g class={n.hot ? 'node hot' : n.ghost ? 'node ghost' : 'node'}>
+            <path d={cut(n)} />
+            <text x={n.x + 14} y={n.y + (n.s ? 24 : (n.h ?? H) / 2 + 4)} class="t">{n.t}</text>
+            {n.s && <text x={n.x + 14} y={n.y + 42} class="s">{n.s}</text>}
+          </g>
+        ))}
+        {d.notes?.map(t => <text x={t.x} y={t.y} class={t.hot ? 'note hot' : 'note'}>{t.t}</text>)}
+      </svg>
+    </div>
+    <figcaption id={`${id}-cap`} class="mt-4 text-[15px] text-bone-dim leading-relaxed max-w-[68ch]">{d.caption}</figcaption>
+  </figure>
+)}
+
+<style>
+  .diagram { border: 1px solid #2e2112; background: #110b07; padding: 24px 20px 20px; }
+  .scroll { overflow-x: auto; scrollbar-width: thin; }
+  .node path { fill: #0a0704; stroke: #4a3518; stroke-width: 1.2; }
+  .node.hot path { stroke: #ffae3b; fill: rgba(255, 174, 59, 0.06); }
+  .node.ghost path { stroke-dasharray: 4 4; fill: transparent; }
+  .t { font: 600 13px "Martian Mono", ui-monospace, monospace; fill: #ede4d3; }
+  .hot .t { fill: #ffae3b; }
+  .ghost .t, .ghost .s { fill: #8f8370; }
+  .s { font: 400 11px "Martian Mono", ui-monospace, monospace; fill: #b3a792; }
+  .lbl { font: 400 11px "Martian Mono", ui-monospace, monospace; fill: #b07a33; }
+  .note { font: 600 12px "Martian Mono", ui-monospace, monospace; fill: #b07a33; letter-spacing: 0.06em; }
+  .note.hot { fill: #ff5a36; }
+  .flow { stroke-dasharray: 3 22; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .flow { opacity: 0.85; animation: flow 2.4s linear infinite; }
+  }
+  @keyframes flow { to { stroke-dashoffset: -25; } }
+</style>

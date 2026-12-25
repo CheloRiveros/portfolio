@@ -13,7 +13,7 @@ Server-Driven UI shifts the question "what should the screen look like?" from th
 
 The practical result: a product change that used to require a client release now requires a BFF deployment. Going from a 4-6 week cycle to a same-day deploy.
 
-We built this as two npm packages: `mach-sdui-lib` (the component library BFF services use to compose UI) and `mach-bff-sdk` (the Fastify infrastructure layer that serves it). This post covers the decisions made in both.
+We built this as two npm packages: a component library (what BFF services use to compose UI) and a BFF SDK (the Fastify infrastructure layer that serves it). This post covers the decisions made in both.
 
 ## Decision 1: Factory Functions, Not Classes
 
@@ -185,7 +185,7 @@ The practical effect:
 
 ```typescript
 // Your presenter function is typed:
-async function receiptPresenter(args: { documentNumber: string; machId: string }): Promise<ISduiResponse> { ... }
+async function receiptPresenter(args: { documentNumber: string; walletId: string }): Promise<ISduiResponse> { ... }
 
 // You assign it to a HandlerMap:
 const handler: HandlerMap = { '1.0': receiptPresenter } // ✅ No cast needed
