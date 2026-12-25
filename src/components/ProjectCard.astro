@@ -13,15 +13,15 @@ interface Props {
 const { title, role, company, timeline, stack, summary, impact, slug } = Astro.props;
 ---
 
-<a href={`/projects/${slug}`} class="row group relative grid md:grid-cols-[180px_1fr_auto] gap-x-10 gap-y-3 py-8 border-t border-ink-700 last:border-b">
+<a href={`/projects/${slug}`} data-reveal="row" class="row group relative grid md:grid-cols-[180px_1fr_auto] gap-x-10 gap-y-3 py-8 border-t border-ink-700 last:border-b">
   <span class="scan" aria-hidden="true"></span>
-  <p class="font-mono text-[11px] leading-5 text-amber-dim md:pt-1.5">{company}<br class="hidden md:block" /><span class="md:hidden"> · </span>{timeline}</p>
+  <p class="rv font-mono text-[11px] leading-5 text-amber-dim md:pt-1.5" style="--i:0">{company}<br class="hidden md:block" /><span class="md:hidden"> · </span>{timeline}</p>
   <div class="min-w-0">
-    <h3 class="font-display font-bold text-2xl md:text-[28px] leading-tight text-bone group-hover:text-amber transition-colors duration-300">{title}</h3>
-    <p class="text-sm text-bone-faint mt-1">{role}</p>
-    <p class="text-[15px] text-bone-dim leading-relaxed mt-3 max-w-[68ch]">{summary}</p>
-    {impact && <p class="font-mono text-[12px] leading-relaxed text-amber mt-4 max-w-[72ch]">{impact}</p>}
-    <div class="flex flex-wrap gap-1.5 mt-4">
+    <h3 class="rv rv-title font-display font-bold text-2xl md:text-[28px] leading-tight text-bone group-hover:text-amber transition-colors duration-300">{title}</h3>
+    <p class="rv text-sm text-bone-faint mt-1" style="--i:1">{role}</p>
+    <p class="rv text-[15px] text-bone-dim leading-relaxed mt-3 max-w-[68ch]" style="--i:2">{summary}</p>
+    {impact && <p data-decrypt class="rv font-mono text-[12px] leading-relaxed text-amber mt-4 max-w-[72ch]" style="--i:3">{impact}</p>}
+    <div class="rv flex flex-wrap gap-1.5 mt-4" style="--i:4">
       {stack.map(tech => <span class="tag">{tech}</span>)}
     </div>
   </div>
@@ -31,7 +31,7 @@ const { title, role, company, timeline, stack, summary, impact, slug } = Astro.p
 </a>
 
 <style>
-  .row { isolation: isolate; }
+  .row { isolation: isolate; overflow: clip; }
   .scan {
     position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(90deg, transparent, rgba(255, 174, 59, 0.07) 40%, rgba(255, 174, 59, 0.02) 60%, transparent);

@@ -24,8 +24,8 @@ function readingTime(body: string): number {
         <p class="text-bone-dim">Posts coming soon.</p>
       ) : (
         <ul class="border-t border-ink-700">
-          {posts.map(post => (
-            <li>
+          {posts.map((post, i) => (
+            <li data-reveal="soft" style={`--d:${Math.min(i, 4) * 80}ms`}>
               <a href={`/blog/${post.slug}`} class="group grid md:grid-cols-[1fr_auto] gap-x-8 gap-y-2 py-7 border-b border-ink-700">
                 <span>
                   <span class="block font-display font-bold text-2xl text-bone group-hover:text-amber transition-colors duration-300">{post.data.title}</span>

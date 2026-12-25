@@ -24,6 +24,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Primary Meta Tags -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('reveal-on');
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
 
@@ -50,5 +53,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <body class="min-h-screen antialiased bg-ink text-bone font-sans">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn-primary">Skip to content</a>
     <slot />
+    <script>
+      import { initReveal } from '../scripts/reveal';
+      initReveal();
+    </script>
   </body>
 </html>
