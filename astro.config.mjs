@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
-  site: 'https://marceloriveros.dev',
+  site: 'https://cheloriveros.com',
   integrations: [
     tailwind(),
   ],
